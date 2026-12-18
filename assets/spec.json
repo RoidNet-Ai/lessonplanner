@@ -1,0 +1,412 @@
+{
+ "id": "lessonplanner",
+ "package": "com.roidnet.lessonplanner",
+ "nameEn": "Lesson Planner: Teacher",
+ "nameAr": "مخطط الدروس للمعلم",
+ "shortNameEn": "Lesson Planner",
+ "taglineEn": "Units, lessons and objectives, planned and exported",
+ "taglineAr": "الوحدات والدروس والأهداف، مخططة ومصدّرة",
+ "descriptionEn": "A lesson planner for one teacher: units, lessons, objectives, standards, resources and homework per class, with a weekly view and a CSV or PDF for the file. Offline, no account, Arabic and English.",
+ "readmeEn": "Plan a unit as a list of lessons with an objective each, tag the standard it covers, and keep the homework and resources with the lesson. The week view shows what you teach next, and the export gives an administrator the document they ask for. No account, no server, no analytics.",
+ "motif": "notebook",
+ "homeVariant": "hero",
+ "defaultCurrency": "USD",
+ "freeLimit": 25,
+ "private": true,
+ "palette": {
+  "paper": "#FAF6EF",
+  "ink": "#20201C",
+  "primary": "#8A3B2E",
+  "accent": "#2F6B63"
+ },
+ "record": {
+  "oneEn": "Lesson",
+  "oneAr": "درس",
+  "manyEn": "Lessons",
+  "manyAr": "دروس",
+  "titleField": "topic",
+  "amountField": "minutes",
+  "dateField": "date",
+  "groupField": "klass",
+  "doneField": "taught"
+ },
+ "fields": [
+  {
+   "id": "topic",
+   "type": "text",
+   "labelEn": "Lesson topic",
+   "labelAr": "موضوع الدرس",
+   "required": true,
+   "hintEn": "Photosynthesis, part 2",
+   "hintAr": "البناء الضوئي، الجزء ٢"
+  },
+  {
+   "id": "klass",
+   "type": "text",
+   "labelEn": "Class",
+   "labelAr": "الصف",
+   "required": true,
+   "hintEn": "Grade 8B",
+   "hintAr": "الصف الثامن ب"
+  },
+  {
+   "id": "subject",
+   "type": "text",
+   "labelEn": "Subject",
+   "labelAr": "المادة",
+   "hintEn": "Biology",
+   "hintAr": "الأحياء"
+  },
+  {
+   "id": "unit",
+   "type": "text",
+   "labelEn": "Unit",
+   "labelAr": "الوحدة",
+   "hintEn": "Unit 3: cells",
+   "hintAr": "الوحدة ٣: الخلايا"
+  },
+  {
+   "id": "objective",
+   "type": "text",
+   "labelEn": "Objective",
+   "labelAr": "الهدف",
+   "hintEn": "By the end, students can...",
+   "hintAr": "في النهاية يستطيع الطلاب..."
+  },
+  {
+   "id": "standard",
+   "type": "text",
+   "labelEn": "Standard",
+   "labelAr": "المعيار",
+   "hintEn": "Code from your curriculum",
+   "hintAr": "رمز من منهجك"
+  },
+  {
+   "id": "minutes",
+   "type": "number",
+   "labelEn": "Minutes",
+   "labelAr": "الدقائق",
+   "hintEn": "Lesson length",
+   "hintAr": "مدة الدرس"
+  },
+  {
+   "id": "date",
+   "type": "date",
+   "labelEn": "Date",
+   "labelAr": "التاريخ"
+  },
+  {
+   "id": "resources",
+   "type": "text",
+   "labelEn": "Resources",
+   "labelAr": "المواد",
+   "hintEn": "Slides, worksheet, lab kit",
+   "hintAr": "شرائح، ورقة عمل، أدوات مختبر"
+  },
+  {
+   "id": "homework",
+   "type": "text",
+   "labelEn": "Homework",
+   "labelAr": "الواجب"
+  },
+  {
+   "id": "taught",
+   "type": "bool",
+   "labelEn": "Taught",
+   "labelAr": "تم تدريسه"
+  },
+  {
+   "id": "notes",
+   "type": "text",
+   "labelEn": "Reflection",
+   "labelAr": "تأمل",
+   "hintEn": "What to change next time",
+   "hintAr": "ما تغيّره في المرة القادمة"
+  }
+ ],
+ "tools": [
+  {
+   "id": "weeks",
+   "titleEn": "Weeks to cover a unit",
+   "titleAr": "أسابيع لتغطية وحدة",
+   "bodyEn": "Lessons in the unit divided by lessons a week.",
+   "bodyAr": "دروس الوحدة مقسومة على الدروس الأسبوعية.",
+   "inputs": [
+    {
+     "id": "lessons",
+     "labelEn": "Lessons in unit",
+     "labelAr": "دروس الوحدة",
+     "type": "number"
+    },
+    {
+     "id": "perweek",
+     "labelEn": "Lessons a week",
+     "labelAr": "دروس أسبوعياً",
+     "type": "number"
+    }
+   ],
+   "formula": "divide",
+   "resultLabelEn": "Weeks",
+   "resultLabelAr": "أسابيع",
+   "unit": "number",
+   "noteEn": "Round up: a half week is a week in the calendar.",
+   "noteAr": "قرّب للأعلى: نصف أسبوع أسبوع في التقويم."
+  },
+  {
+   "id": "periods",
+   "titleEn": "Periods needed",
+   "titleAr": "الحصص المطلوبة",
+   "bodyEn": "Total minutes divided by the length of one period.",
+   "bodyAr": "مجموع الدقائق مقسوماً على طول الحصة.",
+   "inputs": [
+    {
+     "id": "minutes",
+     "labelEn": "Total minutes",
+     "labelAr": "مجموع الدقائق",
+     "type": "number"
+    },
+    {
+     "id": "period",
+     "labelEn": "Period minutes",
+     "labelAr": "دقائق الحصة",
+     "type": "number"
+    }
+   ],
+   "formula": "divide",
+   "resultLabelEn": "Periods",
+   "resultLabelAr": "حصص",
+   "unit": "number",
+   "noteEn": "Include the assessment lesson; it is a lesson.",
+   "noteAr": "احسب حصة التقييم؛ فهي حصة."
+  },
+  {
+   "id": "weekly",
+   "titleEn": "Teaching minutes a week",
+   "titleAr": "دقائق التدريس أسبوعياً",
+   "bodyEn": "Periods a week times the minutes in each.",
+   "bodyAr": "الحصص الأسبوعية مضروبة في دقائق كل حصة.",
+   "inputs": [
+    {
+     "id": "periods",
+     "labelEn": "Periods a week",
+     "labelAr": "حصص أسبوعياً",
+     "type": "number"
+    },
+    {
+     "id": "minutes",
+     "labelEn": "Minutes per period",
+     "labelAr": "دقائق الحصة",
+     "type": "number"
+    }
+   ],
+   "formula": "multiply",
+   "resultLabelEn": "Minutes",
+   "resultLabelAr": "دقائق",
+   "unit": "number",
+   "noteEn": "Contact minutes, not the hours you spend marking.",
+   "noteAr": "دقائق التدريس، لا ساعات التصحيح."
+  },
+  {
+   "id": "pertopic",
+   "titleEn": "Minutes per topic",
+   "titleAr": "دقائق لكل موضوع",
+   "bodyEn": "Available minutes divided by the topics you must cover.",
+   "bodyAr": "الدقائق المتاحة مقسومة على المواضيع المطلوبة.",
+   "inputs": [
+    {
+     "id": "minutes",
+     "labelEn": "Minutes available",
+     "labelAr": "الدقائق المتاحة",
+     "type": "number"
+    },
+    {
+     "id": "topics",
+     "labelEn": "Topics",
+     "labelAr": "المواضيع",
+     "type": "number"
+    }
+   ],
+   "formula": "divide",
+   "resultLabelEn": "Minutes each",
+   "resultLabelAr": "دقائق لكل موضوع",
+   "unit": "number",
+   "noteEn": "Under ten minutes a topic, cut a topic rather than rush them all.",
+   "noteAr": "أقل من عشر دقائق للموضوع: احذف موضوعاً بدل أن تستعجلها كلها."
+  }
+ ],
+ "content": {
+  "chapters": [
+   {
+    "id": "unit",
+    "titleEn": "Plan the unit before the lesson",
+    "titleAr": "خطط الوحدة قبل الدرس",
+    "subtitleEn": "A unit is a promise about what students can do",
+    "subtitleAr": "الوحدة وعد بما سيستطيعه الطلاب",
+    "items": [
+     {
+      "id": "backwards",
+      "titleEn": "Start from the assessment",
+      "titleAr": "ابدأ من التقييم",
+      "bodyEn": "Write the question you will ask at the end of the unit first. Every lesson then has a job: it teaches something that question needs. Lessons planned without it fill the calendar and leave the question unanswered.",
+      "bodyAr": "اكتب السؤال الذي ستطرحه في نهاية الوحدة أولاً. بعدها لكل درس وظيفة: أن يعلّم ما يحتاجه ذلك السؤال. والدروس المخططة دونه تملأ التقويم وتترك السؤال بلا جواب.",
+      "tasks": [
+       {
+        "id": "t1",
+        "en": "Write the end-of-unit question",
+        "ar": "اكتب سؤال نهاية الوحدة"
+       },
+       {
+        "id": "t2",
+        "en": "Give every lesson a job toward it",
+        "ar": "اجعل لكل درس وظيفة نحوه"
+       }
+      ]
+     },
+     {
+      "id": "objective",
+      "titleEn": "An objective is observable",
+      "titleAr": "الهدف قابل للملاحظة",
+      "bodyEn": "'Understand fractions' cannot be seen. 'Add fractions with unlike denominators, six of eight correct' can be checked in five minutes and tells you whether to move on.",
+      "bodyAr": "«يفهم الكسور» لا يمكن رؤيتها. «يجمع كسوراً بمقامات مختلفة، ستة من ثمانية صحيحة» يمكن التحقق منها في خمس دقائق وتخبرك هل تنتقل أم لا.",
+      "tasks": [
+       {
+        "id": "t1",
+        "en": "Rewrite one objective as an observable",
+        "ar": "أعد كتابة هدف واحد كسلوك ملاحظ"
+       }
+      ]
+     },
+     {
+      "id": "buffer",
+      "titleEn": "Leave a buffer lesson",
+      "titleAr": "اترك درساً احتياطياً",
+      "bodyEn": "Every unit runs long: a fire drill, a slow class, a topic that needs a second day. Plan one buffer lesson per unit so the assessment does not land on untaught material.",
+      "bodyAr": "كل وحدة تطول: تدريب إخلاء، صف بطيء، موضوع يحتاج يوماً ثانياً. خطط درساً احتياطياً لكل وحدة حتى لا يقع التقييم على مادة لم تُدرَّس.",
+      "tasks": [
+       {
+        "id": "t1",
+        "en": "Add one buffer lesson per unit",
+        "ar": "أضف درساً احتياطياً لكل وحدة"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "daily",
+    "titleEn": "The shape of one lesson",
+    "titleAr": "شكل الدرس الواحد",
+    "subtitleEn": "Five parts that fit any subject",
+    "subtitleAr": "خمسة أجزاء تناسب أي مادة",
+    "items": [
+     {
+      "id": "opening",
+      "titleEn": "Retrieve, do not review",
+      "titleAr": "استرجع لا راجع",
+      "bodyEn": "Open with three questions on last lesson's material that students answer from memory. Re-reading the board feels productive and teaches almost nothing; retrieving does the work.",
+      "bodyAr": "ابدأ بثلاثة أسئلة عن مادة الدرس الماضي يجيب عنها الطلاب من الذاكرة. إعادة قراءة السبورة تبدو مفيدة ولا تعلّم شيئاً تقريباً؛ الاسترجاع هو الذي يعمل.",
+      "tasks": [
+       {
+        "id": "t1",
+        "en": "Write three retrieval questions",
+        "ar": "اكتب ثلاثة أسئلة استرجاع"
+       }
+      ]
+     },
+     {
+      "id": "model",
+      "titleEn": "Model before practice",
+      "titleAr": "اعرض المثال قبل التدريب",
+      "bodyEn": "Show one worked example aloud, including the thinking, then a second one with the class, then let them work. Skipping the model turns practice into guessing and the marking into a diagnosis of your explanation.",
+      "bodyAr": "اعرض مثالاً محلولاً بصوت مسموع مع التفكير، ثم مثالاً ثانياً مع الصف، ثم دعهم يعملون. تخطي المثال يحول التدريب إلى تخمين والتصحيح إلى تشخيص لشرحك.",
+      "tasks": [
+       {
+        "id": "t1",
+        "en": "Plan the worked example",
+        "ar": "خطط للمثال المحلول"
+       }
+      ]
+     },
+     {
+      "id": "exit",
+      "titleEn": "The exit ticket decides tomorrow",
+      "titleAr": "تذكرة الخروج تحدد الغد",
+      "bodyEn": "One question at the door, collected, sorted into three piles. The pile size tells you whether tomorrow is new material, a re-teach, or a small group.",
+      "bodyAr": "سؤال واحد عند الباب، يُجمع ويُفرز في ثلاث كومة. حجم الكومة يخبرك هل الغد مادة جديدة أم إعادة تعليم أم مجموعة صغيرة.",
+      "tasks": [
+       {
+        "id": "t1",
+        "en": "Write the exit question before the lesson",
+        "ar": "اكتب سؤال الخروج قبل الدرس"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "records",
+    "titleEn": "Records and privacy",
+    "titleAr": "السجلات والخصوصية",
+    "subtitleEn": "A plan is a document other people read",
+    "subtitleAr": "الخطة وثيقة يقرأها آخرون",
+    "items": [
+     {
+      "id": "local",
+      "titleEn": "On this device, exported weekly",
+      "titleAr": "على هذا الجهاز، وتُصدَّر أسبوعياً",
+      "bodyEn": "Plans stay on this phone. No account, no sync, no server. Export each week so an observation or a cover lesson has something to read.",
+      "bodyAr": "الخطط تبقى على هذا الهاتف. لا حساب ولا مزامنة ولا خادم. صدّر كل أسبوع ليكون للملاحظة أو حصة البديل ما يُقرأ.",
+      "tasks": [
+       {
+        "id": "t1",
+        "en": "Export the week every Friday",
+        "ar": "صدّر الأسبوع كل جمعة"
+       }
+      ]
+     },
+     {
+      "id": "pupils",
+      "titleEn": "No pupil data in the plan",
+      "titleAr": "لا بيانات طلاب في الخطة",
+      "bodyEn": "A plan names classes and topics, not children. Keep individual needs in the school's own confidential system; a plan is shared, forwarded and printed.",
+      "bodyAr": "الخطة تذكر الصفوف والمواضيع لا الأطفال. أبقِ الاحتياجات الفردية في نظام المدرسة السري؛ فالخطة تُشارك وتُرسل وتُطبع.",
+      "tasks": [
+       {
+        "id": "t1",
+        "en": "Keep pupil names out of lesson notes",
+        "ar": "أبقِ أسماء الطلاب خارج ملاحظات الدرس"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "signature": "weekgrid",
+ "tabs": [
+  {
+   "id": "home",
+   "labelEn": "Week",
+   "labelAr": "الأسبوع",
+   "icon": "week"
+  },
+  {
+   "id": "records",
+   "labelEn": "Lessons",
+   "labelAr": "الدروس",
+   "icon": "book"
+  },
+  {
+   "id": "library",
+   "labelEn": "Library",
+   "labelAr": "المكتبة",
+   "icon": "book"
+  },
+  {
+   "id": "settings",
+   "labelEn": "Settings",
+   "labelAr": "الإعدادات",
+   "icon": "settings"
+  }
+ ]
+}

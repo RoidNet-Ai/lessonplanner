@@ -1,0 +1,148 @@
+{
+ "chapters": [
+  {
+   "id": "unit",
+   "titleEn": "Plan the unit before the lesson",
+   "titleAr": "خطط الوحدة قبل الدرس",
+   "subtitleEn": "A unit is a promise about what students can do",
+   "subtitleAr": "الوحدة وعد بما سيستطيعه الطلاب",
+   "items": [
+    {
+     "id": "backwards",
+     "titleEn": "Start from the assessment",
+     "titleAr": "ابدأ من التقييم",
+     "bodyEn": "Write the question you will ask at the end of the unit first. Every lesson then has a job: it teaches something that question needs. Lessons planned without it fill the calendar and leave the question unanswered.",
+     "bodyAr": "اكتب السؤال الذي ستطرحه في نهاية الوحدة أولاً. بعدها لكل درس وظيفة: أن يعلّم ما يحتاجه ذلك السؤال. والدروس المخططة دونه تملأ التقويم وتترك السؤال بلا جواب.",
+     "tasks": [
+      {
+       "id": "t1",
+       "en": "Write the end-of-unit question",
+       "ar": "اكتب سؤال نهاية الوحدة"
+      },
+      {
+       "id": "t2",
+       "en": "Give every lesson a job toward it",
+       "ar": "اجعل لكل درس وظيفة نحوه"
+      }
+     ]
+    },
+    {
+     "id": "objective",
+     "titleEn": "An objective is observable",
+     "titleAr": "الهدف قابل للملاحظة",
+     "bodyEn": "'Understand fractions' cannot be seen. 'Add fractions with unlike denominators, six of eight correct' can be checked in five minutes and tells you whether to move on.",
+     "bodyAr": "«يفهم الكسور» لا يمكن رؤيتها. «يجمع كسوراً بمقامات مختلفة، ستة من ثمانية صحيحة» يمكن التحقق منها في خمس دقائق وتخبرك هل تنتقل أم لا.",
+     "tasks": [
+      {
+       "id": "t1",
+       "en": "Rewrite one objective as an observable",
+       "ar": "أعد كتابة هدف واحد كسلوك ملاحظ"
+      }
+     ]
+    },
+    {
+     "id": "buffer",
+     "titleEn": "Leave a buffer lesson",
+     "titleAr": "اترك درساً احتياطياً",
+     "bodyEn": "Every unit runs long: a fire drill, a slow class, a topic that needs a second day. Plan one buffer lesson per unit so the assessment does not land on untaught material.",
+     "bodyAr": "كل وحدة تطول: تدريب إخلاء، صف بطيء، موضوع يحتاج يوماً ثانياً. خطط درساً احتياطياً لكل وحدة حتى لا يقع التقييم على مادة لم تُدرَّس.",
+     "tasks": [
+      {
+       "id": "t1",
+       "en": "Add one buffer lesson per unit",
+       "ar": "أضف درساً احتياطياً لكل وحدة"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "daily",
+   "titleEn": "The shape of one lesson",
+   "titleAr": "شكل الدرس الواحد",
+   "subtitleEn": "Five parts that fit any subject",
+   "subtitleAr": "خمسة أجزاء تناسب أي مادة",
+   "items": [
+    {
+     "id": "opening",
+     "titleEn": "Retrieve, do not review",
+     "titleAr": "استرجع لا راجع",
+     "bodyEn": "Open with three questions on last lesson's material that students answer from memory. Re-reading the board feels productive and teaches almost nothing; retrieving does the work.",
+     "bodyAr": "ابدأ بثلاثة أسئلة عن مادة الدرس الماضي يجيب عنها الطلاب من الذاكرة. إعادة قراءة السبورة تبدو مفيدة ولا تعلّم شيئاً تقريباً؛ الاسترجاع هو الذي يعمل.",
+     "tasks": [
+      {
+       "id": "t1",
+       "en": "Write three retrieval questions",
+       "ar": "اكتب ثلاثة أسئلة استرجاع"
+      }
+     ]
+    },
+    {
+     "id": "model",
+     "titleEn": "Model before practice",
+     "titleAr": "اعرض المثال قبل التدريب",
+     "bodyEn": "Show one worked example aloud, including the thinking, then a second one with the class, then let them work. Skipping the model turns practice into guessing and the marking into a diagnosis of your explanation.",
+     "bodyAr": "اعرض مثالاً محلولاً بصوت مسموع مع التفكير، ثم مثالاً ثانياً مع الصف، ثم دعهم يعملون. تخطي المثال يحول التدريب إلى تخمين والتصحيح إلى تشخيص لشرحك.",
+     "tasks": [
+      {
+       "id": "t1",
+       "en": "Plan the worked example",
+       "ar": "خطط للمثال المحلول"
+      }
+     ]
+    },
+    {
+     "id": "exit",
+     "titleEn": "The exit ticket decides tomorrow",
+     "titleAr": "تذكرة الخروج تحدد الغد",
+     "bodyEn": "One question at the door, collected, sorted into three piles. The pile size tells you whether tomorrow is new material, a re-teach, or a small group.",
+     "bodyAr": "سؤال واحد عند الباب، يُجمع ويُفرز في ثلاث كومة. حجم الكومة يخبرك هل الغد مادة جديدة أم إعادة تعليم أم مجموعة صغيرة.",
+     "tasks": [
+      {
+       "id": "t1",
+       "en": "Write the exit question before the lesson",
+       "ar": "اكتب سؤال الخروج قبل الدرس"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "records",
+   "titleEn": "Records and privacy",
+   "titleAr": "السجلات والخصوصية",
+   "subtitleEn": "A plan is a document other people read",
+   "subtitleAr": "الخطة وثيقة يقرأها آخرون",
+   "items": [
+    {
+     "id": "local",
+     "titleEn": "On this device, exported weekly",
+     "titleAr": "على هذا الجهاز، وتُصدَّر أسبوعياً",
+     "bodyEn": "Plans stay on this phone. No account, no sync, no server. Export each week so an observation or a cover lesson has something to read.",
+     "bodyAr": "الخطط تبقى على هذا الهاتف. لا حساب ولا مزامنة ولا خادم. صدّر كل أسبوع ليكون للملاحظة أو حصة البديل ما يُقرأ.",
+     "tasks": [
+      {
+       "id": "t1",
+       "en": "Export the week every Friday",
+       "ar": "صدّر الأسبوع كل جمعة"
+      }
+     ]
+    },
+    {
+     "id": "pupils",
+     "titleEn": "No pupil data in the plan",
+     "titleAr": "لا بيانات طلاب في الخطة",
+     "bodyEn": "A plan names classes and topics, not children. Keep individual needs in the school's own confidential system; a plan is shared, forwarded and printed.",
+     "bodyAr": "الخطة تذكر الصفوف والمواضيع لا الأطفال. أبقِ الاحتياجات الفردية في نظام المدرسة السري؛ فالخطة تُشارك وتُرسل وتُطبع.",
+     "tasks": [
+      {
+       "id": "t1",
+       "en": "Keep pupil names out of lesson notes",
+       "ar": "أبقِ أسماء الطلاب خارج ملاحظات الدرس"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
