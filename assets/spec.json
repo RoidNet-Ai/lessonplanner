@@ -419,7 +419,7 @@
    "objective": "Place fractions on a number line and compare them",
    "standard": "5.NF.A.2",
    "minutes": 45,
-   "date": "2026-12-19",
+   "date": "@monday",
    "resources": "Fraction strips, whiteboards",
    "homework": "Worksheet 3.4, questions 1 to 6",
    "taught": true,
@@ -434,10 +434,10 @@
    "objective": "Explain the inputs and outputs of photosynthesis",
    "standard": "MS-LS1-6",
    "minutes": 50,
-   "date": "2026-12-19",
+   "date": "@monday+1",
    "resources": "Leaf samples, lamp",
    "homework": "Read pages 88 to 92",
-   "taught": false,
+   "taught": true,
    "notes": ""
   },
   {
@@ -449,10 +449,10 @@
    "objective": "Write three kinds of opening paragraph",
    "standard": "W.7.1",
    "minutes": 45,
-   "date": "2026-12-20",
+   "date": "@monday+2",
    "resources": "Model paragraphs",
    "homework": "Draft one opening",
-   "taught": false,
+   "taught": true,
    "notes": ""
   },
   {
@@ -464,9 +464,24 @@
    "objective": "Use a scale bar to measure distance",
    "standard": "",
    "minutes": 40,
-   "date": "2026-12-21",
+   "date": "@today",
    "resources": "Atlases",
    "homework": "",
+   "taught": false,
+   "notes": ""
+  },
+  {
+   "id": "5",
+   "topic": "Rivers and erosion",
+   "klass": "Grade 6A",
+   "subject": "Geography",
+   "unit": "Unit 2: Maps",
+   "objective": "Explain how a river shapes its valley",
+   "standard": "",
+   "minutes": 40,
+   "date": "@today+1",
+   "resources": "Atlases, river photos",
+   "homework": "Label the river features",
    "taught": false,
    "notes": ""
   }
