@@ -408,5 +408,67 @@
    "labelAr": "الإعدادات",
    "icon": "settings"
   }
+ ],
+ "examples": [
+  {
+   "id": "1",
+   "topic": "Fractions on a number line",
+   "klass": "Grade 5A",
+   "subject": "Maths",
+   "unit": "Unit 3: Fractions",
+   "objective": "Place fractions on a number line and compare them",
+   "standard": "5.NF.A.2",
+   "minutes": 45,
+   "date": "2026-12-19",
+   "resources": "Fraction strips, whiteboards",
+   "homework": "Worksheet 3.4, questions 1 to 6",
+   "taught": true,
+   "notes": "Needs a slower start"
+  },
+  {
+   "id": "2",
+   "topic": "Photosynthesis",
+   "klass": "Grade 8B",
+   "subject": "Biology",
+   "unit": "Unit 5: Plants",
+   "objective": "Explain the inputs and outputs of photosynthesis",
+   "standard": "MS-LS1-6",
+   "minutes": 50,
+   "date": "2026-12-19",
+   "resources": "Leaf samples, lamp",
+   "homework": "Read pages 88 to 92",
+   "taught": false,
+   "notes": ""
+  },
+  {
+   "id": "3",
+   "topic": "Persuasive writing openings",
+   "klass": "Grade 7C",
+   "subject": "English",
+   "unit": "Unit 4: Persuasion",
+   "objective": "Write three kinds of opening paragraph",
+   "standard": "W.7.1",
+   "minutes": 45,
+   "date": "2026-12-20",
+   "resources": "Model paragraphs",
+   "homework": "Draft one opening",
+   "taught": false,
+   "notes": ""
+  },
+  {
+   "id": "4",
+   "topic": "Map skills: scale",
+   "klass": "Grade 6A",
+   "subject": "Geography",
+   "unit": "Unit 2: Maps",
+   "objective": "Use a scale bar to measure distance",
+   "standard": "",
+   "minutes": 40,
+   "date": "2026-12-21",
+   "resources": "Atlases",
+   "homework": "",
+   "taught": false,
+   "notes": ""
+  }
  ]
 }
