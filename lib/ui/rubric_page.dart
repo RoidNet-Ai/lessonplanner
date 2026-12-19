@@ -71,7 +71,9 @@ class RubricPage extends StatelessWidget {
                       ),
                     ),
                     Text(
-                      '${_trim(weighted)} / ${_trim(maxTotal)}',
+                      arabic
+                          ? '${_trim(weighted)} من ${_trim(maxTotal)}'
+                          : '${_trim(weighted)} / ${_trim(maxTotal)}',
                       style: TextStyle(
                         fontSize: 18,
                         fontWeight: FontWeight.w800,
@@ -83,7 +85,7 @@ class RubricPage extends StatelessWidget {
                 const SizedBox(height: 2),
                 Text(
                   arabic
-                      ? '${rows.length} معياراً · مجموع الأوزان ${_trim(weightSum)}٪'
+                      ? '${rows.length} معايير · مجموع الأوزان ${_trim(weightSum)}٪'
                       : '${rows.length} ${rows.length == 1 ? 'criterion' : 'criteria'} · weights add to ${_trim(weightSum)}%',
                   style: TextStyle(fontSize: 11, color: p.ink.withValues(alpha: 0.6)),
                 ),
@@ -97,8 +99,8 @@ class RubricPage extends StatelessWidget {
                 const SizedBox(height: 4),
                 Text(
                   arabic
-                      ? 'النسبة ${percent.toStringAsFixed(1)}٪: المجموع مقسوماً على مجموع الأوزان مضروباً في أربعة.'
-                      : '${percent.toStringAsFixed(1)}%: the total over the weights at the top level, times four.',
+                      ? '${percent.toStringAsFixed(1)}٪ - ${_trim(weighted)} من ${_trim(maxTotal)}'
+                      : '${percent.toStringAsFixed(1)}% - ${_trim(weighted)} of ${_trim(maxTotal)}',
                   style: TextStyle(fontSize: 11, color: p.ink.withValues(alpha: 0.55)),
                 ),
               ],

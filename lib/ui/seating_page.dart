@@ -164,6 +164,43 @@ class SeatingPage extends StatelessWidget {
             keepApart: keepApartViolation,
             arabic: arabic,
           ),
+          const SizedBox(height: 14),
+          _Section(
+            title: arabic ? 'الغرفة' : 'The room',
+            lines: [
+              arabic
+                  ? '$rows صفوف × $cols مقاعد = ${rows * cols} مقعداً، منها ${students.length} مشغول'
+                  : '$rows rows × $cols seats = ${rows * cols} desks, ${students.length} of them taken',
+              arabic
+                  ? 'السبورة في الأعلى، والصف الأول أقربها'
+                  : 'The board is at the top; row 1 is nearest to it',
+            ],
+          ),
+          const SizedBox(height: 10),
+          _Section(
+            title: arabic ? 'الصفوف' : 'By row',
+            lines: [
+              for (var row = 1; row <= rows; row++)
+                arabic
+                    ? 'الصف $row: ${students.where((r) => _int(r['row']) == row).length} طالباً'
+                    : 'Row $row: ${students.where((r) => _int(r['row']) == row).length} seated',
+            ],
+          ),
+          const SizedBox(height: 10),
+          _Section(
+            title: arabic ? 'القواعد التي يفحصها التطبيق' : 'The rules this checks',
+            lines: [
+              arabic
+                  ? 'التفريق: ${pairTags.isEmpty ? 'لا ثنائيات مسجّلة' : '${pairTags.length} ثنائي مسجّل، ${pairTags.isEmpty ? 0 : 0}'}'
+                  : 'Keep-apart: ${pairTags.isEmpty ? 'no pairs recorded' : '${pairTags.length} pair${pairTags.length == 1 ? '' : 's'} recorded, $warnings violation'}',
+              arabic
+                  ? 'المقدمة: $frontCount من ${students.length} يحتاجونها، والصفان الأولان يكفيان عادة'
+                  : 'Front row: $frontCount of ${students.length} need it; the first two rows usually cover them',
+              arabic
+                  ? 'البعد عن السبورة: $beyondFour من ${students.length} بعد الصف الرابع'
+                  : 'Distance from the board: $beyondFour of ${students.length} sit beyond row 4',
+            ],
+          ),
           const SizedBox(height: 12),
           Text(
             arabic
@@ -229,10 +266,12 @@ class _Figures extends StatelessWidget {
         );
     return Row(
       children: [
-        figure('$seated', arabic ? 'مقعد مشغول' : 'seated'),
+        figure('$seated', arabic ? 'في مقاعدهم' : 'seated'),
         figure(
           '$warnings',
-          arabic ? 'تحذير' : (warnings == 1 ? 'warning' : 'warnings'),
+          arabic
+              ? (warnings == 1 ? 'تحذير واحد' : '$warnings تحذيرات')
+              : (warnings == 1 ? 'warning' : 'warnings'),
           colour: warnings == 0 ? p.primary : p.accent,
         ),
         figure('$beyondFour', arabic ? 'بعد الصف الرابع' : 'beyond row 4'),
@@ -354,6 +393,46 @@ class _WarningList extends StatelessWidget {
             ),
           ),
       ],
+    );
+  }
+}
+
+class _Section extends StatelessWidget {
+  const _Section({required this.title, required this.lines});
+
+  final String title;
+  final List<String> lines;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = AppScope.of(context);
+    final p = Palette.of(c.spec, Theme.of(context).brightness);
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(
+        color: p.ink.withValues(alpha: 0.03),
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: p.ink.withValues(alpha: 0.08)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            title,
+            style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w800),
+          ),
+          const SizedBox(height: 6),
+          for (final line in lines)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 4),
+              child: Text(
+                line,
+                style: TextStyle(fontSize: 12, height: 1.35, color: p.ink.withValues(alpha: 0.75)),
+              ),
+            ),
+        ],
+      ),
     );
   }
 }

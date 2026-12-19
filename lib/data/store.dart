@@ -151,6 +151,24 @@ DateTime? parseDate(Object? value) {
   return null;
 }
 
+
+/// An example record is seeded in the language the app is in, so an Arabic
+/// screen never carries English mock data. A field value may be a map with
+/// 'en' and 'ar'; anything else is used as it stands.
+Map<String, dynamic> localizeExample(Map<String, dynamic> e, bool arabic) {
+    final out = <String, dynamic>{};
+    e.forEach((k, v) {
+      var value = v;
+      if (v is Map && (v.containsKey('en') || v.containsKey('ar'))) {
+        value = arabic ? (v['ar'] ?? v['en']) : (v['en'] ?? v['ar']);
+      }
+      out[k] = value is String && value.startsWith('@')
+          ? resolveExampleDate(value)
+          : value;
+    });
+    return out;
+  }
+
 class AppController extends ChangeNotifier {
   AppController._(this.spec, this.content, this._prefs) {
     _stringsEn = L('en', {...baseStrings['en']!, ...?spec.strings['en']});
@@ -198,14 +216,9 @@ class AppController extends ChangeNotifier {
     controller.taskState = controller._decodeTasks(prefs.getString('tasks'));
     final seeded = prefs.getBool('examples_seeded') ?? false;
     if (!seeded && controller.spec.examples.isNotEmpty) {
-      controller.records = controller.spec.examples.map((e) {
-        final resolved = <String, dynamic>{};
-        e.forEach((k, v) {
-          resolved[k] =
-              v is String && v.startsWith('@') ? resolveExampleDate(v) : v;
-        });
-        return resolved;
-      }).toList();
+      controller.records = controller.spec.examples
+          .map((e) => localizeExample(e, controller.arabic))
+          .toList();
       controller.examplesActive = true;
       await prefs.setBool('examples_seeded', true);
     }
@@ -219,14 +232,9 @@ class AppController extends ChangeNotifier {
         controller.extraRecords[store.id] = [];
         continue;
       }
-      controller.extraRecords[store.id] = store.examples.map((e) {
-        final resolved = <String, dynamic>{};
-        e.forEach((k, v) {
-          resolved[k] =
-              v is String && v.startsWith('@') ? resolveExampleDate(v) : v;
-        });
-        return resolved;
-      }).toList();
+      controller.extraRecords[store.id] = store.examples
+          .map((e) => localizeExample(e, controller.arabic))
+          .toList();
       controller.extraExamplesActive[store.id] = true;
       await prefs.setBool('extra_seeded_${store.id}', true);
     }
@@ -274,6 +282,22 @@ class AppController extends ChangeNotifier {
   Future<void> setLanguage(String value) async {
     language = value;
     await _prefs.setString('language', value);
+    // Examples are the spec's words, not the user's, so a language switch
+    // re-seeds them in the new language rather than leaving English rows on an
+    // Arabic screen. Rows the user added are untouched: this only runs while the
+    // example set is still the example set.
+    if (examplesActive) {
+      records = spec.examples
+          .map((e) => localizeExample(e, arabic))
+          .toList();
+    }
+    for (final store in spec.extraStores) {
+      if (extraExamplesActive[store.id] == true) {
+        extraRecords[store.id] = store.examples
+            .map((e) => localizeExample(e, arabic))
+            .toList();
+      }
+    }
     notifyListeners();
   }
 

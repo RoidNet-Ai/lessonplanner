@@ -605,93 +605,219 @@
  "examples": [
   {
    "id": "1",
-   "topic": "Fractions on a number line",
-   "klass": "Grade 5A",
-   "subject": "Maths",
-   "unit": "Unit 3: Fractions",
-   "objective": "Place fractions on a number line and compare them",
+   "topic": {
+    "en": "Fractions on a number line",
+    "ar": "الكسور على خط الأعداد"
+   },
+   "klass": {
+    "en": "Grade 5A",
+    "ar": "الصف 5أ"
+   },
+   "subject": {
+    "en": "Maths",
+    "ar": "رياضيات"
+   },
+   "unit": {
+    "en": "Unit 3: Fractions",
+    "ar": "الوحدة 3: الكسور"
+   },
+   "objective": {
+    "en": "Place fractions on a number line and compare them",
+    "ar": "يضع الكسور على خط الأعداد ويقارن بينها"
+   },
    "standard": "5.NF.A.2",
    "minutes": 45,
    "date": "@monday",
-   "resources": "Fraction strips, whiteboards",
-   "homework": "Worksheet 3.4, questions 1 to 6",
+   "resources": {
+    "en": "Fraction strips, whiteboards",
+    "ar": "شرائح الكسور وسبورات بيضاء"
+   },
+   "homework": {
+    "en": "Worksheet 3.4, questions 1 to 6",
+    "ar": "ورقة عمل 3.4، الأسئلة 1 إلى 6"
+   },
    "taught": true,
-   "notes": "Needs a slower start"
+   "notes": {
+    "en": "Needs a slower start",
+    "ar": "يحتاج بداية أبطأ"
+   }
   },
   {
    "id": "2",
-   "topic": "Photosynthesis",
-   "klass": "Grade 8B",
-   "subject": "Biology",
-   "unit": "Unit 5: Plants",
-   "objective": "Explain the inputs and outputs of photosynthesis",
+   "topic": {
+    "en": "Photosynthesis",
+    "ar": "التركيب الضوئي"
+   },
+   "klass": {
+    "en": "Grade 8B",
+    "ar": "الصف 8ب"
+   },
+   "subject": {
+    "en": "Biology",
+    "ar": "أحياء"
+   },
+   "unit": {
+    "en": "Unit 5: Plants",
+    "ar": "الوحدة 5: النباتات"
+   },
+   "objective": {
+    "en": "Explain the inputs and outputs of photosynthesis",
+    "ar": "يشرح مدخلات التركيب الضوئي ومخرجاته"
+   },
    "standard": "MS-LS1-6",
    "minutes": 50,
    "date": "@monday+1",
-   "resources": "Leaf samples, lamp",
-   "homework": "Read pages 88 to 92",
+   "resources": {
+    "en": "Leaf samples, lamp",
+    "ar": "عينات أوراق ومصباح"
+   },
+   "homework": {
+    "en": "Read pages 88 to 92",
+    "ar": "اقرأ الصفحات 88 إلى 92"
+   },
    "taught": true,
    "notes": ""
   },
   {
    "id": "3",
-   "topic": "Persuasive writing openings",
-   "klass": "Grade 7C",
-   "subject": "English",
-   "unit": "Unit 4: Persuasion",
-   "objective": "Write three kinds of opening paragraph",
+   "topic": {
+    "en": "Persuasive writing openings",
+    "ar": "افتتاحيات الكتابة الإقناعية"
+   },
+   "klass": {
+    "en": "Grade 7C",
+    "ar": "الصف 7ج"
+   },
+   "subject": {
+    "en": "English",
+    "ar": "إنجليزي"
+   },
+   "unit": {
+    "en": "Unit 4: Persuasion",
+    "ar": "الوحدة 4: الإقناع"
+   },
+   "objective": {
+    "en": "Write three kinds of opening paragraph",
+    "ar": "يكتب ثلاثة أنواع من فقرات الافتتاح"
+   },
    "standard": "W.7.1",
    "minutes": 45,
    "date": "@monday+2",
-   "resources": "Model paragraphs",
-   "homework": "Draft one opening",
+   "resources": {
+    "en": "Model paragraphs",
+    "ar": "فقرات نموذجية"
+   },
+   "homework": {
+    "en": "Draft one opening",
+    "ar": "اكتب افتتاحية واحدة"
+   },
    "taught": true,
    "notes": ""
   },
   {
    "id": "4",
-   "topic": "Map skills: scale",
-   "klass": "Grade 6A",
-   "subject": "Geography",
-   "unit": "Unit 2: Maps",
-   "objective": "Use a scale bar to measure distance",
+   "topic": {
+    "en": "Map skills: scale",
+    "ar": "مهارات الخريطة: مقياس الرسم"
+   },
+   "klass": {
+    "en": "Grade 6A",
+    "ar": "الصف 6أ"
+   },
+   "subject": {
+    "en": "Geography",
+    "ar": "جغرافيا"
+   },
+   "unit": {
+    "en": "Unit 2: Maps",
+    "ar": "الوحدة 2: الخرائط"
+   },
+   "objective": {
+    "en": "Use a scale bar to measure distance",
+    "ar": "يستخدم مقياس الرسم لقياس المسافة"
+   },
    "standard": "",
    "minutes": 40,
    "date": "@today",
-   "resources": "Atlases",
+   "resources": {
+    "en": "Atlases",
+    "ar": "أطالس"
+   },
    "homework": "",
    "taught": false,
    "notes": ""
   },
   {
    "id": "5",
-   "topic": "Rivers and erosion",
-   "klass": "Grade 6A",
-   "subject": "Geography",
-   "unit": "Unit 2: Maps",
-   "objective": "Explain how a river shapes its valley",
+   "topic": {
+    "en": "Rivers and erosion",
+    "ar": "الأنهار والتعرية"
+   },
+   "klass": {
+    "en": "Grade 6A",
+    "ar": "الصف 6أ"
+   },
+   "subject": {
+    "en": "Geography",
+    "ar": "جغرافيا"
+   },
+   "unit": {
+    "en": "Unit 2: Maps",
+    "ar": "الوحدة 2: الخرائط"
+   },
+   "objective": {
+    "en": "Explain how a river shapes its valley",
+    "ar": "يشرح كيف يشكّل النهر واديه"
+   },
    "standard": "",
    "minutes": 40,
    "date": "@today+1",
-   "resources": "Atlases, river photos",
-   "homework": "Label the river features",
+   "resources": {
+    "en": "Atlases, river photos",
+    "ar": "أطالس وصور أنهار"
+   },
+   "homework": {
+    "en": "Label the river features",
+    "ar": "سمِّ ظواهر النهر"
+   },
    "taught": false,
    "notes": ""
   },
   {
    "id": "6",
-   "topic": "Rounding and estimation",
-   "klass": "Grade 5A",
-   "subject": "Maths",
-   "unit": "Unit 3: Fractions",
-   "objective": "Round to the nearest ten and hundred and check an estimate",
+   "topic": {
+    "en": "Rounding and estimation",
+    "ar": "التقريب والتقدير"
+   },
+   "klass": {
+    "en": "Grade 5A",
+    "ar": "الصف 5أ"
+   },
+   "subject": {
+    "en": "Maths",
+    "ar": "رياضيات"
+   },
+   "unit": {
+    "en": "Unit 3: Fractions",
+    "ar": "الوحدة 3: الكسور"
+   },
+   "objective": {
+    "en": "Round to the nearest ten and hundred and check an estimate",
+    "ar": "يقرّب إلى أقرب عشرة ومئة ويتحقق من التقدير"
+   },
    "standard": "5.NBT.A.4",
    "minutes": 45,
    "date": "@monday-4",
-   "resources": "Number lines, whiteboards",
+   "resources": {
+    "en": "Number lines, whiteboards",
+    "ar": "خطوط أعداد وسبورات بيضاء"
+   },
    "homework": "",
    "taught": true,
-   "notes": "Ran long: cut the second example next time"
+   "notes": {
+    "en": "Ran long: cut the second example next time",
+    "ar": "استغرقت وقتاً أطول: احذف المثال الثاني في المرة القادمة"
+   }
   }
  ],
  "strings": {
@@ -777,17 +903,26 @@
    "examples": [
     {
      "id": "e1",
-     "student": "Ali Hassan",
+     "student": {
+      "en": "Ali Hassan",
+      "ar": "علي حسن"
+     },
      "row": 1,
      "seat": 2,
      "pair": "",
      "front": true,
      "added": "@today-4",
-     "notes": "Needs the front row"
+     "notes": {
+      "en": "Needs the front row",
+      "ar": "يحتاج الصف الأول"
+     }
     },
     {
      "id": "e2",
-     "student": "Mariam Yusuf",
+     "student": {
+      "en": "Mariam Yusuf",
+      "ar": "مريم يوسف"
+     },
      "row": 1,
      "seat": 1,
      "pair": "",
@@ -797,27 +932,42 @@
     },
     {
      "id": "e3",
-     "student": "Omar Khalid",
+     "student": {
+      "en": "Omar Khalid",
+      "ar": "عمر خالد"
+     },
      "row": 2,
      "seat": 1,
-     "pair": "quiet",
+     "pair": {
+      "en": "quiet",
+      "ar": "هادئ"
+     },
      "front": false,
      "added": "@today-4",
      "notes": ""
     },
     {
      "id": "e4",
-     "student": "Layla Nasser",
+     "student": {
+      "en": "Layla Nasser",
+      "ar": "ليلى ناصر"
+     },
      "row": 2,
      "seat": 2,
-     "pair": "quiet",
+     "pair": {
+      "en": "quiet",
+      "ar": "هادئ"
+     },
      "front": false,
      "added": "@today-4",
      "notes": ""
     },
     {
      "id": "e5",
-     "student": "Yousef Amin",
+     "student": {
+      "en": "Yousef Amin",
+      "ar": "يوسف أمين"
+     },
      "row": 3,
      "seat": 1,
      "pair": "",
@@ -827,7 +977,10 @@
     },
     {
      "id": "e6",
-     "student": "Sara Idris",
+     "student": {
+      "en": "Sara Idris",
+      "ar": "سارة إدريس"
+     },
      "row": 3,
      "seat": 2,
      "pair": "",
@@ -837,7 +990,10 @@
     },
     {
      "id": "e7",
-     "student": "Hana Saleh",
+     "student": {
+      "en": "Hana Saleh",
+      "ar": "هناء صالح"
+     },
      "row": 2,
      "seat": 3,
      "pair": "",
@@ -847,7 +1003,10 @@
     },
     {
      "id": "e8",
-     "student": "Karim Adel",
+     "student": {
+      "en": "Karim Adel",
+      "ar": "كريم عادل"
+     },
      "row": 3,
      "seat": 3,
      "pair": "",
@@ -946,48 +1105,96 @@
    "examples": [
     {
      "id": "1",
-     "criterion": "Thesis and argument",
-     "task": "Persuasive essay",
+     "criterion": {
+      "en": "Thesis and argument",
+      "ar": "الأطروحة والحجة"
+     },
+     "task": {
+      "en": "Persuasive essay",
+      "ar": "مقال إقناعي"
+     },
      "weight": 30,
      "level": 4,
-     "band1": "No clear position stated",
-     "band4": "Position stated and sustained with evidence",
+     "band1": {
+      "en": "No clear position stated",
+      "ar": "لا موقف واضحاً"
+     },
+     "band4": {
+      "en": "Position stated and sustained with evidence",
+      "ar": "موقف واضح مدعوم بالأدلة"
+     },
      "date": "@today",
      "published": true,
      "notes": ""
     },
     {
      "id": "2",
-     "criterion": "Use of evidence",
-     "task": "Persuasive essay",
+     "criterion": {
+      "en": "Use of evidence",
+      "ar": "استخدام الأدلة"
+     },
+     "task": {
+      "en": "Persuasive essay",
+      "ar": "مقال إقناعي"
+     },
      "weight": 30,
      "level": 3,
-     "band1": "No sources used",
-     "band4": "Sources chosen and quoted accurately",
+     "band1": {
+      "en": "No sources used",
+      "ar": "لا مصادر"
+     },
+     "band4": {
+      "en": "Sources chosen and quoted accurately",
+      "ar": "مصادر مختارة ومنقولة بدقة"
+     },
      "date": "@today",
      "published": true,
      "notes": ""
     },
     {
      "id": "3",
-     "criterion": "Organisation",
-     "task": "Persuasive essay",
+     "criterion": {
+      "en": "Organisation",
+      "ar": "التنظيم"
+     },
+     "task": {
+      "en": "Persuasive essay",
+      "ar": "مقال إقناعي"
+     },
      "weight": 20,
      "level": 3,
-     "band1": "No paragraphing",
-     "band4": "Paragraphs build the argument step by step",
+     "band1": {
+      "en": "No paragraphing",
+      "ar": "لا تقسيم إلى فقرات"
+     },
+     "band4": {
+      "en": "Paragraphs build the argument step by step",
+      "ar": "فقرات تبني الحجة خطوة بخطوة"
+     },
      "date": "@today",
      "published": false,
      "notes": ""
     },
     {
      "id": "4",
-     "criterion": "Language and grammar",
-     "task": "Persuasive essay",
+     "criterion": {
+      "en": "Language and grammar",
+      "ar": "اللغة والقواعد"
+     },
+     "task": {
+      "en": "Persuasive essay",
+      "ar": "مقال إقناعي"
+     },
      "weight": 20,
      "level": 4,
-     "band1": "Frequent errors block meaning",
-     "band4": "Accurate, varied sentences",
+     "band1": {
+      "en": "Frequent errors block meaning",
+      "ar": "أخطاء متكررة تحجب المعنى"
+     },
+     "band4": {
+      "en": "Accurate, varied sentences",
+      "ar": "جمل دقيقة ومتنوعة"
+     },
      "date": "@today",
      "published": false,
      "notes": ""

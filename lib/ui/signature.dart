@@ -555,6 +555,28 @@ class _WeekGridState extends State<_WeekGrid> {
       await c.replaceAll(next);
     }
 
+    // Minutes per day, from the same rows the columns show. A teacher plans in
+    // periods, and a week of seven lesson titles with no time on it does not say
+    // whether the week is full or empty.
+    final amountField = c.spec.record.amountField;
+    final amountIsMoney = c.spec.field(amountField)?.isMoney ?? false;
+    final dayMinutes = <num>[
+      for (var i = 0; i < 7; i++)
+        amountField.isEmpty || amountIsMoney
+            ? 0
+            : records.where((r) {
+                final d = _date(r, 'date');
+                return d != null &&
+                    d.year == days[i].year &&
+                    d.month == days[i].month &&
+                    d.day == days[i].day;
+              }).fold<num>(0, (a, r) {
+                final v = r[amountField];
+                if (v is num) return a + v;
+                return a + (num.tryParse('${v ?? ''}'.trim()) ?? 0);
+              }),
+    ];
+
     return _SignatureCard(
       title: arabic ? 'أسبوعي' : 'This week',
       child: Column(
@@ -615,6 +637,20 @@ class _WeekGridState extends State<_WeekGrid> {
                               ],
                             ],
                           ),
+                          if (dayMinutes[i] > 0)
+                            Padding(
+                              padding: const EdgeInsets.only(top: 2),
+                              child: Text(
+                                arabic
+                                    ? '${dayMinutes[i]} دقيقة'
+                                    : '${dayMinutes[i]} min',
+                                style: TextStyle(
+                                  fontSize: 10,
+                                  fontWeight: FontWeight.w600,
+                                  color: p.ink.withValues(alpha: 0.55),
+                                ),
+                              ),
+                            ),
                           const SizedBox(height: 6),
                           for (final r in records.where((r) {
                             final d = _date(r, 'date');

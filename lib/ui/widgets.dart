@@ -330,10 +330,11 @@ class ToolStrip extends StatelessWidget {
         // The figure and its unit are one phrase, so it reads "8 seated ·
         // 1 warning" rather than a number with a stray word after it.
         label = '';
-        value = warnings == 0
-            ? '${seated.length} ${arabic ? 'جالس' : 'seated'}'
-            : '${seated.length} ${arabic ? 'جالس' : 'seated'} · '
-                '${arabic ? '$warnings تحذير' : '$warnings ${warnings == 1 ? 'warning' : 'warnings'}'}';
+        final seatedText = arabic ? '${seated.length} في مقاعدهم' : '${seated.length} seated';
+        final warnText = arabic
+            ? (warnings == 1 ? 'تحذير واحد' : '$warnings تحذيرات')
+            : '$warnings ${warnings == 1 ? 'warning' : 'warnings'}';
+        value = warnings == 0 ? seatedText : '$seatedText · $warnText';
       } else if (store.screen == 'rubric') {
         final criteria = rows.where((r) => '${r['criterion'] ?? ''}'.trim().isNotEmpty).toList();
         var weighted = 0.0;
@@ -345,8 +346,10 @@ class ToolStrip extends StatelessWidget {
           weightSum += w;
         }
         final max = weightSum * 4;
-        label = arabic ? 'من الدرجة' : 'of the mark';
-        value = '${_stripTrim(weighted)} / ${_stripTrim(max)}';
+        label = arabic ? '' : 'of the mark';
+        value = arabic
+            ? '${_stripTrim(weighted)} من ${_stripTrim(max)}'
+            : '${_stripTrim(weighted)} / ${_stripTrim(max)}';
       } else {
         label = '';
         value = '${rows.length}';
