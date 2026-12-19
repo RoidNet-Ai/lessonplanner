@@ -75,11 +75,15 @@ class SeatingPage extends StatelessWidget {
     for (final r in students) {
       if (keepApartViolation(r)) pairTags.add('${r['pair']}'.trim());
     }
-    final warnings = frontCount + pairTags.length;
+    final pairCount = pairTags.length;
+    final warnings = frontCount + pairCount;
     final beyondFour = students.where((r) => _int(r['row']) > 4).length;
 
     String initials(String name) {
       final parts = name.trim().split(RegExp(r'\s+'));
+      // Arabic initials are the first letter of the first name: two Arabic
+      // letters side by side read as a word, not as initials.
+      if (arabic) return parts.first.characters.first.toString();
       if (parts.length == 1) return parts.first.characters.take(2).toString();
       return '${parts.first.characters.first}${parts.last.characters.first}';
     }
@@ -169,7 +173,7 @@ class SeatingPage extends StatelessWidget {
             title: arabic ? 'الغرفة' : 'The room',
             lines: [
               arabic
-                  ? '$rows صفوف × $cols مقاعد = ${rows * cols} مقعداً، منها ${students.length} مشغول'
+                  ? '$rows صفوف × $cols مقاعد = ${rows * cols} مقاعد، منها ${students.length} مشغولة'
                   : '$rows rows × $cols seats = ${rows * cols} desks, ${students.length} of them taken',
               arabic
                   ? 'السبورة في الأعلى، والصف الأول أقربها'
@@ -182,7 +186,7 @@ class SeatingPage extends StatelessWidget {
             lines: [
               for (var row = 1; row <= rows; row++)
                 arabic
-                    ? 'الصف $row: ${students.where((r) => _int(r['row']) == row).length} طالباً'
+                    ? 'الصف $row: ${_arSeated(students.where((r) => _int(r['row']) == row).length)}'
                     : 'Row $row: ${students.where((r) => _int(r['row']) == row).length} seated',
             ],
           ),
@@ -191,11 +195,12 @@ class SeatingPage extends StatelessWidget {
             title: arabic ? 'القواعد التي يفحصها التطبيق' : 'The rules this checks',
             lines: [
               arabic
-                  ? 'التفريق: ${pairTags.isEmpty ? 'لا ثنائيات مسجّلة' : '${pairTags.length} ثنائي مسجّل، ${pairTags.isEmpty ? 0 : 0}'}'
-                  : 'Keep-apart: ${pairTags.isEmpty ? 'no pairs recorded' : '${pairTags.length} pair${pairTags.length == 1 ? '' : 's'} recorded, $warnings violation'}',
+                  ? 'التفريق: ${pairTags.isEmpty ? 'لا ثنائيات مسجّلة' : '${pairTags.length} ثنائي مسجّل، $pairCount مخالفة'}'
+                  : 'Keep-apart: ${pairTags.isEmpty ? 'no pairs recorded' : '${pairTags.length} pair${pairTags.length == 1 ? '' : 's'} recorded, $pairCount violation${pairCount == 1 ? '' : 's'}'}',
+
               arabic
-                  ? 'المقدمة: $frontCount من ${students.length} يحتاجونها، والصفان الأولان يكفيان عادة'
-                  : 'Front row: $frontCount of ${students.length} need it; the first two rows usually cover them',
+                  ? 'المقدمة: ${students.where((r) => r['front'] == true).length} من ${students.length} يحتاجونها، و$frontCount في غير موضعها'
+                  : 'Front row: ${students.where((r) => r['front'] == true).length} of ${students.length} need it, $frontCount in the wrong row',
               arabic
                   ? 'البعد عن السبورة: $beyondFour من ${students.length} بعد الصف الرابع'
                   : 'Distance from the board: $beyondFour of ${students.length} sit beyond row 4',
@@ -435,4 +440,14 @@ class _Section extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Seated counts in the Arabic a register uses: two take the dual, three to ten
+/// the plural, and above that the counted singular.
+String _arSeated(int n) {
+  if (n == 0) return 'لا أحد';
+  if (n == 1) return 'طالب واحد';
+  if (n == 2) return 'طالبان';
+  if (n <= 10) return '$n طلاب';
+  return '$n طالباً';
 }
