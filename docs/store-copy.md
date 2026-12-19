@@ -23,13 +23,14 @@ Teacher Kit is three things a teacher does every week, in one app: the plan, the
 
 The plan holds a unit as lessons with an objective, a standard, the resources and the homework each one needs, and shows the week with the minutes each day runs to. Copy last week's plan and change what moved.
 
-The seating arranges the class on a grid. A keep-apart pair that ends up side by side is flagged before you print, and so is a student who needs the front being put at the back. The screen counts the room, the seats per row and the three rules with their numbers, so what you see is what you can defend.
+The seating arranges the class on a grid. A keep-apart pair that ends up side by side is flagged before you print, and so is a student who needs the front being put at the back. The screen counts the room, the seats per row and the three rules with their numbers, so what you see is what you can defend. It also prints one card per student, four to a row, sorted by row and seat, which is what Monday morning actually asks for: cut, and walk the room.
 
 The rubric is the marking grid: criteria down the side, four bands across, a weight for each. The weighted total is printed with its own arithmetic beside it, which is what a mark has to have when a student or a parent asks.
 
 - One home that shows today: the lessons and the minutes they run
 - Week plan with minutes per day and copy last week's plan
 - Seating grid with keep-apart and front-row warnings, and the room counted
+- Seat cards printed one per student, four to a row, sorted by row and seat
 - Rubric with a weighted total and the sum that produced it
 - Arabic and English, offline, no account
 
@@ -41,13 +42,14 @@ Arabic:
 
 تحفظ الخطة الوحدة دروساً، لكل درس هدفه ومعياره وموارده وواجبه، وتعرض الأسبوع بدقائق كل يوم. انسخ خطة الأسبوع الماضي وغيّر ما تغيّر.
 
-يرتّب الجلوس الصف على شبكة. ويُنبَّه قبل الطباعة إلى كل ثنائي مطلوب تفريقه إذا جلسا متجاورين، وإلى الطالب الذي يحتاج المقدمة إذا وُضع في المؤخرة. وتحصي الشاشة الغرفة والمقاعد في كل صف والقواعد الثلاث بأرقامها، فما تراه هو ما تستطيع الدفاع عنه.
+يرتّب الجلوس الصف على شبكة. ويُنبَّه قبل الطباعة إلى كل ثنائي مطلوب تفريقه إذا جلسا متجاورين، وإلى الطالب الذي يحتاج المقدمة إذا وُضع في المؤخرة. وتحصي الشاشة الغرفة والمقاعد في كل صف والقواعد الثلاث بأرقامها، فما تراه هو ما تستطيع الدفاع عنه. وتطبع بطاقة لكل طالب، أربعاً في السطر، مرتّبة بالصف ثم بالمقعد، وهو ما يطلبه صباح الاثنين فعلاً: قصّ، ثم جولة على الغرفة.
 
 وسلّم التقييم شبكة التصحيح: المعايير في جانب، وأربعة مستويات في الأعلى، ووزن لكل معيار. ويُطبع المجموع الموزون ومعه حسابه، وهو ما تحتاجه الدرجة إذا سأل طالب أو والد.
 
 - شاشة واحدة تعرض اليوم: الدروس ودقائقها
 - خطة أسبوعية بدقائق كل يوم ونسخ خطة الأسبوع الماضي
 - شبكة جلوس بتحذيرات التفريق والمقدمة، والغرفة محسوبة
+- بطاقات مقاعد تُطبع واحدة لكل طالب، أربعاً في السطر، مرتّبة بالصف والمقعد
 - سلّم تقييم بمجموع موزون والمجموع الذي أنتجه
 - العربية والإنجليزية، دون إنترنت، وبلا حساب
 
@@ -67,13 +69,18 @@ Arabic:
 
 ### Keywords (limit 100 characters, comma separated, no spaces after commas)
 
-    EN  lessons,units,objectives,standards,curriculum,weekly,resources,homework,class,offline,arabic
-    AR  دروس,وحدات,أهداف,معايير,منهج,أسبوعي,موارد,واجب,صف,دون,إنترنت,عربي
+    EN  planner,lessons,seating,rubric,marking,objectives,standards,curriculum,homework,offline,arabic
+    AR  مخطط,دروس,مقاعد,سلالم,أهداف,معايير,منهج,واجب,طلاب,دون,إنترنت,عربي
 
 ### Description
 
 The App Store description is the Google Play full description above, in the same
 two blocks. No separate text is kept, so the two stores cannot drift.
+
+## Links both stores require on the listing
+
+- Privacy policy: https://roidnet.com/links/app-privacy.html?utm_source=lessonplanner
+- Terms of use: https://roidnet.com/links/app-terms.html?utm_source=lessonplanner
 
 ## Declarations on the store page
 
