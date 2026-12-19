@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../core/theme.dart';
 import '../data/store.dart';
+import 'figures.dart';
 import 'seat_class.dart';
 
 /// The one screen an app has and no other does.
@@ -266,6 +267,22 @@ class _RegisterGridState extends State<_RegisterGrid> {
                 ),
             ],
           ),
+          const SizedBox(height: 10),
+          RegisterFigure(
+            counts: [
+              today.where((r) => _text(r, 'status') == 'present').length,
+              today.where((r) => _text(r, 'status') == 'late').length,
+              today.where((r) => _text(r, 'status') == 'absent').length,
+              today.where((r) => _text(r, 'status') == 'excused').length,
+            ],
+            colours: [
+              p.primary,
+              p.accent,
+              const Color(0xFFB3261E),
+              p.ink.withValues(alpha: 0.35),
+            ],
+            label: arabic ? 'لا سجل اليوم' : 'No register today',
+          ),
           if (missing.isNotEmpty)
             Align(
               alignment: AlignmentDirectional.centerStart,
@@ -334,6 +351,33 @@ class _ReportCard extends StatelessWidget {
       weighted += avg * w;
     });
     final finalPct = totalWeight == 0 ? 0.0 : weighted / totalWeight;
+
+    // How much of the term is already decided: a marked assignment has its
+    // weight banked, an unmarked one still has its weight to come.
+    // Weight belongs to the assignment, not to each student's row, so an
+    // assignment counts once however many students sit it.
+    final weightByAssignment = <String, double>{};
+    final gradedAssignment = <String, bool>{};
+    for (final r in records) {
+      final w = _num(r, 'weight').toDouble();
+      if (w <= 0) continue;
+      final key = _text(r, 'assignment').isEmpty
+          ? '${r['id']}'
+          : _text(r, 'assignment');
+      weightByAssignment[key] = w;
+      final marked =
+          r['graded'] == true ||
+          (r['score'] != null && '${r['score']}'.trim().isNotEmpty);
+      gradedAssignment[key] = (gradedAssignment[key] ?? false) || marked;
+    }
+    final termWeight = weightByAssignment.values.fold<double>(0, (a, b) => a + b);
+    var decidedWeight = 0.0;
+    weightByAssignment.forEach((key, w) {
+      if (gradedAssignment[key] == true) decidedWeight += w;
+    });
+    final remainingWeight = termWeight - decidedWeight;
+    final decidedPct = termWeight == 0 ? 0.0 : decidedWeight / termWeight * 100;
+    final remainingPct = 100 - decidedPct;
 
     return _SignatureCard(
       title: arabic ? 'بطاقة الطالب' : 'Report card',
@@ -412,6 +456,16 @@ class _ReportCard extends StatelessWidget {
                 ],
               ),
             ),
+          const SizedBox(height: 12),
+          WeightFigure(
+            decided: decidedWeight,
+            remaining: remainingWeight,
+            colour: p.primary,
+            track: p.ink.withValues(alpha: 0.08),
+            label: arabic
+                ? '${decidedPct.toStringAsFixed(0)}٪ من وزن الفصل محسوم، و${remainingPct.toStringAsFixed(0)}٪ لم يُقيَّم بعد'
+                : '${decidedPct.toStringAsFixed(0)}% of the term weight decided, ${remainingPct.toStringAsFixed(0)}% still to grade',
+          ),
         ],
       ),
     );
@@ -611,6 +665,25 @@ class _WeekGridState extends State<_WeekGrid> {
                 ],
               ),
             ),
+          ),
+          const SizedBox(height: 10),
+          WeekFigure(
+            counts: [
+              for (var i = 0; i < 7; i++)
+                records.where((r) {
+                  final d = _date(r, 'date');
+                  return d != null &&
+                      d.year == days[i].year &&
+                      d.month == days[i].month &&
+                      d.day == days[i].day;
+                }).length,
+            ],
+            todayIndex: now.weekday - 1,
+            colour: p.primary,
+            track: p.ink.withValues(alpha: 0.06),
+            names: arabic
+                ? const ['اث', 'ثل', 'أر', 'خم', 'جم', 'سب', 'أح']
+                : const ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'],
           ),
           if (lastWeek.isNotEmpty)
             Align(
