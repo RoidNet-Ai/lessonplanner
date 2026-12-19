@@ -199,7 +199,9 @@ class SeatingPage extends StatelessWidget {
                   : 'Keep-apart: ${pairTags.isEmpty ? 'no pairs recorded' : '${pairTags.length} pair${pairTags.length == 1 ? '' : 's'} recorded, $pairCount violation${pairCount == 1 ? '' : 's'}'}',
 
               arabic
-                  ? 'المقدمة: ${students.where((r) => r['front'] == true).length} من ${students.length} يحتاجونها، و$frontCount في غير موضعها'
+                  ? (frontCount == 0
+                      ? 'المقدمة: ${students.where((r) => r['front'] == true).length} من ${students.length} يحتاجونها، ولا أحد منهم في غير موضعه'
+                      : 'المقدمة: ${students.where((r) => r['front'] == true).length} من ${students.length} يحتاجونها، و$frontCount منهم في غير موضعه')
                   : 'Front row: ${students.where((r) => r['front'] == true).length} of ${students.length} need it, $frontCount in the wrong row',
               arabic
                   ? 'البعد عن السبورة: $beyondFour من ${students.length} بعد الصف الرابع'

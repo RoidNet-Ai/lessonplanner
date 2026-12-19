@@ -464,7 +464,7 @@
     "titleEn": "Plans that survive the year",
     "titleAr": "خطط تصمد السنة",
     "subtitleEn": "Write once, reuse next term",
-    "subtitleAr": "اكتب مرة وأعد الاستخدام الفصل القادم",
+    "subtitleAr": "اكتبها مرة وأعد استخدامها الفصل القادم",
     "items": [
      {
       "id": "resources",
@@ -1117,7 +1117,7 @@
      "level": 4,
      "band1": {
       "en": "No clear position stated",
-      "ar": "لا موقف واضحاً"
+      "ar": "لا موقف واضح"
      },
      "band4": {
       "en": "Position stated and sustained with evidence",

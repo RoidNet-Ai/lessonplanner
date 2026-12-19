@@ -90,16 +90,20 @@ class RubricPage extends StatelessWidget {
                   style: TextStyle(fontSize: 11, color: p.ink.withValues(alpha: 0.6)),
                 ),
                 const SizedBox(height: 6),
-                Text(
-                  rows.isEmpty
-                      ? (arabic ? 'لا معايير بعد' : 'No criteria yet')
-                      : '${terms.join(' + ')} = ${_trim(weighted)}',
-                  style: TextStyle(fontSize: 12, color: p.ink.withValues(alpha: 0.7)),
+                Directionality(
+                  textDirection: TextDirection.ltr,
+                  child: Text(
+                    rows.isEmpty
+                        ? (arabic ? 'لا معايير بعد' : 'No criteria yet')
+                        : '${terms.join(' + ')} = ${_trim(weighted)}',
+                    textAlign: TextAlign.start,
+                    style: TextStyle(fontSize: 12, color: p.ink.withValues(alpha: 0.7)),
+                  ),
                 ),
                 const SizedBox(height: 4),
                 Text(
                   arabic
-                      ? '${percent.toStringAsFixed(1)}٪ - ${_trim(weighted)} من ${_trim(maxTotal)}'
+                      ? '${_trim(weighted)} من ${_trim(maxTotal)}، أي ${percent.toStringAsFixed(1)}٪'
                       : '${percent.toStringAsFixed(1)}% - ${_trim(weighted)} of ${_trim(maxTotal)}',
                   style: TextStyle(fontSize: 11, color: p.ink.withValues(alpha: 0.55)),
                 ),
@@ -113,8 +117,8 @@ class RubricPage extends StatelessWidget {
           ],
           Text(
             arabic
-                ? 'العدّ يقيس المعايير المعروضة، ومجموع الأوزان يظهر في المقام: أربعة مستويات لكل وزن.'
-                : 'The count measures the criteria shown, and the weights add up in the denominator: four levels for each weight.',
+                ? 'العدّ يقيس المعايير المعروضة. ولكل وزن أربعة مستويات، فالدرجة القصوى هي مجموع الأوزان مضروباً في أربعة.'
+                : 'The count measures the criteria shown. Each weight has four levels, so the top mark is the weights added up, times four.',
             style: TextStyle(fontSize: 11, height: 1.4, color: p.ink.withValues(alpha: 0.5)),
           ),
         ],
@@ -193,7 +197,9 @@ class _CriterionRow extends StatelessWidget {
               '${record['band4'] ?? ''}'.trim().isNotEmpty) ...[
             const SizedBox(height: 6),
             Text(
-              '1: ${record['band1'] ?? ''}   ·   4: ${record['band4'] ?? ''}',
+              arabic
+                  ? 'المستوى 1: ${record['band1'] ?? ''}   ·   المستوى 4: ${record['band4'] ?? ''}'
+                  : '1: ${record['band1'] ?? ''}   ·   4: ${record['band4'] ?? ''}',
               style: TextStyle(fontSize: 11, height: 1.35, color: p.ink.withValues(alpha: 0.55)),
             ),
           ],
