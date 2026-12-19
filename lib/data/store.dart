@@ -1,7 +1,7 @@
 import 'dart:convert';
 import 'dart:ui' as ui;
 
-import 'package:flutter/services.dart' show rootBundle;
+import 'package:flutter/services.dart' show ByteData, rootBundle;
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -219,9 +219,13 @@ class AppController extends ChangeNotifier {
   Map<String, bool> taskState = {};
 
   static Future<AppController> load() async {
-    final specJson = jsonDecode(await rootBundle.loadString('assets/spec.json'));
+    // Read the bytes and decode them here rather than through loadString: on a
+    // string over 50 KB that path hands the decode to a compute() isolate, and
+    // in a widget test the isolate never answers, so the app never opens. The
+    // bytes path is the same data with no isolate in it.
+    final specJson = jsonDecode(_decodeAsset(await rootBundle.load('assets/spec.json')));
     final contentJson =
-        jsonDecode(await rootBundle.loadString('assets/content.json'));
+        jsonDecode(_decodeAsset(await rootBundle.load('assets/content.json')));
     final prefs = await SharedPreferences.getInstance();
     final controller = AppController._(
       AppSpec.fromJson((specJson as Map).cast<String, dynamic>()),
@@ -246,7 +250,12 @@ class AppController extends ChangeNotifier {
         controller.extraRecords[store.id] = saved;
         continue;
       }
-      if (store.examples.isEmpty) {
+      // The flag is what says "this store has been seeded". Without it an
+      // empty store is re-seeded with the examples every time the app opens,
+      // so a teacher who cleared her roster finds eight strange children in it
+      // the next morning.
+      final seeded = prefs.getBool('extra_seeded_${store.id}') ?? false;
+      if (store.examples.isEmpty || seeded) {
         controller.extraRecords[store.id] = [];
         continue;
       }
@@ -256,8 +265,18 @@ class AppController extends ChangeNotifier {
       controller.extraExamplesActive[store.id] = true;
       await prefs.setBool('extra_seeded_${store.id}', true);
     }
+    // An app that gains a roster after people have used it already holds
+    // registers written without one. Those rows name a child in a text field,
+    // and a roster that ignores them orphans every class the teacher has
+    // already taken. So the names on existing records become roster rows, once,
+    // before any screen reads either.
+    await controller._migrateRegisterIntoRoster(prefs);
     return controller;
   }
+
+  static String _decodeAsset(ByteData data) => utf8.decode(
+        data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes),
+      );
 
   List<Map<String, dynamic>> _decodeRecords(String? raw) {
     if (raw == null || raw.isEmpty) return [];
@@ -472,6 +491,76 @@ class AppController extends ChangeNotifier {
   }
 
   // Second stores ----------------------------------------------------------
+
+  /// The app's one list of people, when it declares one.
+  ExtraStoreSpec? get rosterStore {
+    for (final s in spec.extraStores) {
+      if (s.roster) return s;
+    }
+    return null;
+  }
+
+  /// Everyone the roster holds, by name, in the order they were added.
+  List<String> get rosterNames {
+    final store = rosterStore;
+    if (store == null) return const [];
+    return [
+      for (final r in extraRecordsOf(store.id))
+        if ('${r[store.personField] ?? ''}'.trim().isNotEmpty)
+          '${r[store.personField]}'.trim(),
+    ];
+  }
+
+  /// Add a name to the roster if it is not there yet. Returns true when a row
+  /// was written, so a caller can tell "already known" from "added".
+  Future<bool> ensureOnRoster(String name) async {
+    final store = rosterStore;
+    final trimmed = name.trim();
+    if (store == null || trimmed.isEmpty) return false;
+    if (rosterNames.contains(trimmed)) return false;
+    final rows = [...extraRecordsOf(store.id)];
+    final now = DateTime.now();
+    rows.add({
+      'id': '${now.microsecondsSinceEpoch}',
+      'createdAt': now.toIso8601String(),
+      'updatedAt': now.toIso8601String(),
+      store.personField: trimmed,
+    });
+    await replaceExtra(store.id, rows);
+    return true;
+  }
+
+  /// Every name a record already carries joins the roster, once. The flag is
+  /// what makes it once: a teacher who deletes a child from the roster must not
+  /// find them back the next time the app opens.
+  Future<void> _migrateRegisterIntoRoster(SharedPreferences prefs) async {
+    final store = rosterStore;
+    if (store == null) return;
+    if (prefs.getBool('roster_migrated') == true) return;
+    final field = spec.record.titleField;
+    final known = rosterNames.toSet();
+    final rows = [...extraRecordsOf(store.id)];
+    final now = DateTime.now();
+    var added = 0;
+    for (final r in records) {
+      final name = '${r[field] ?? ''}'.trim();
+      if (name.isEmpty || known.contains(name)) continue;
+      known.add(name);
+      rows.add({
+        'id': '${now.microsecondsSinceEpoch + added}',
+        'createdAt': now.toIso8601String(),
+        'updatedAt': now.toIso8601String(),
+        store.personField: name,
+      });
+      added++;
+    }
+    if (added > 0) {
+      extraRecords[store.id] = rows;
+      extraExamplesActive[store.id] = false;
+      await prefs.setString('records_${store.id}', jsonEncode(rows));
+    }
+    await prefs.setBool('roster_migrated', true);
+  }
 
   ExtraStoreSpec? extraStore(String storeId) {
     for (final s in spec.extraStores) {

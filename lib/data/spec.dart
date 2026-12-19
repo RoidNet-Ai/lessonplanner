@@ -237,6 +237,8 @@ class ExtraStoreSpec {
     required this.fields,
     required this.examples,
     required this.screen,
+    this.roster = false,
+    this.nameField = '',
   });
 
   final String id;
@@ -245,8 +247,19 @@ class ExtraStoreSpec {
   final List<Map<String, dynamic>> examples;
 
   /// Which engine surface draws this store: 'grid' seats the rows, 'rubric'
-  /// marks them, 'list' is the plain list.
+  /// marks them, 'plan' draws the week, 'list' is the plain list.
   final String screen;
+
+  /// True when this store is the app's one list of people. The register picks
+  /// its names from it, the grid seats it, and a name typed into a record is
+  /// added to it rather than living only on that record.
+  final bool roster;
+
+  /// The field on this store that holds a person's name. Defaults to the
+  /// record's title field.
+  final String nameField;
+
+  String get personField => nameField.isEmpty ? record.titleField : nameField;
 
   FieldSpec? field(String fieldId) {
     for (final f in fields) {
@@ -268,6 +281,8 @@ class ExtraStoreSpec {
             .map((e) => e.cast<String, dynamic>())
             .toList(),
         screen: _s(m, 'screen', 'list'),
+        roster: m['roster'] == true,
+        nameField: _s(m, 'nameField'),
       );
 }
 
