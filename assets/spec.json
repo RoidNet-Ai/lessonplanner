@@ -681,5 +681,15 @@
    "taught": true,
    "notes": "Ran long: cut the second example next time"
   }
- ]
+ ],
+ "strings": {
+  "en": {
+   "exportTitle": "Export the plans",
+   "exportBody": "One file with every lesson, its class and its objectives. CSV opens in a spreadsheet; PDF is the one you print."
+  },
+  "ar": {
+   "exportTitle": "تصدير الخطط",
+   "exportBody": "ملف واحد فيه كل درس وفصله وأهدافه. CSV يفتح في جدول، وPDF هو ما تطبعه."
+  }
+ }
 }
