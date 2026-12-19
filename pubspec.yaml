@@ -1,5 +1,5 @@
 name: lessonplanner
-description: "A rent ledger for landlords with one to ten units: payments, deposits, repairs and a statement per unit. Offline, no account, Arabic and English."
+description: "A teacher's kit: the week plan with minutes a day, the classroom seating with keep-apart and front-row rules, and a marking grid whose weighted total shows its own arithmetic."
 publish_to: 'none'
 version: 1.0.0+1
 
