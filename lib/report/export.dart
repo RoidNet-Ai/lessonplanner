@@ -140,7 +140,7 @@ Future<File?> buildPdfReport(
 /// A seating screen that cannot leave the phone is not a seating plan a teacher
 /// can use, so the cards carry the name, the class, and the row and seat the
 /// grid shows, and nothing else.
-Future<File?> buildSeatCards(AppController c, String storeId) async {
+Future<File?> buildSeatCards(AppController c, String storeId, {Directory? into}) async {
   try {
     final arabic = c.arabic;
     final store = c.extraStore(storeId);
@@ -183,14 +183,17 @@ Future<File?> buildSeatCards(AppController c, String storeId) async {
             style: const pw.TextStyle(fontSize: 10, color: PdfColors.grey700),
           ),
           pw.SizedBox(height: 10),
+          // Four cards to a line on A4: 4 x 110 + 3 x 6 = 458pt inside the
+          // page's margins. At 120pt wide only three fitted, which is not what
+          // the screen says the export does.
           pw.Wrap(
-            spacing: 8,
-            runSpacing: 8,
+            spacing: 6,
+            runSpacing: 6,
             children: [
               for (final r in rows)
                 pw.Container(
-                  width: 120,
-                  height: 64,
+                  width: 110,
+                  height: 60,
                   padding: const pw.EdgeInsets.all(8),
                   decoration: pw.BoxDecoration(
                     border: pw.Border.all(color: PdfColors.grey500, width: 0.8),
@@ -219,7 +222,8 @@ Future<File?> buildSeatCards(AppController c, String storeId) async {
       ),
     );
 
-    final dir = await getTemporaryDirectory();
+    // A caller may name the directory; the app leaves it to the temporary one.
+    final dir = into ?? await getTemporaryDirectory();
     final file = File(p.join(dir.path, '${c.spec.id}-seat-cards.pdf'));
     await file.writeAsBytes(await doc.save());
     return file;
