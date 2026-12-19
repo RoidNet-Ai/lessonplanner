@@ -135,6 +135,99 @@ Future<File?> buildPdfReport(
   }
 }
 
+
+/// Seat cards: one card per student, four to a row, for printing and cutting.
+/// A seating screen that cannot leave the phone is not a seating plan a teacher
+/// can use, so the cards carry the name, the class, and the row and seat the
+/// grid shows, and nothing else.
+Future<File?> buildSeatCards(AppController c, String storeId) async {
+  try {
+    final arabic = c.arabic;
+    final store = c.extraStore(storeId);
+    if (store == null) return null;
+    final rows = c.extraRecordsOf(storeId).where((r) {
+      final name = '${r[store.record.titleField] ?? ''}'.trim();
+      return name.isNotEmpty;
+    }).toList();
+    if (rows.isEmpty) return null;
+    rows.sort((a, b) {
+      final ar = int.tryParse('${a['row'] ?? ''}') ?? 0;
+      final br = int.tryParse('${b['row'] ?? ''}') ?? 0;
+      if (ar != br) return ar.compareTo(br);
+      final as = int.tryParse('${a['seat'] ?? ''}') ?? 0;
+      final bs = int.tryParse('${b['seat'] ?? ''}') ?? 0;
+      return as.compareTo(bs);
+    });
+
+    final baseData = await rootBundle.load(arabic
+        ? 'assets/fonts/almarai/Almarai-Regular.ttf'
+        : 'assets/fonts/noto/NotoSans-Regular.ttf');
+    final boldData = await rootBundle.load(arabic
+        ? 'assets/fonts/almarai/Almarai-Bold.ttf'
+        : 'assets/fonts/noto/NotoSans-Bold.ttf');
+    final base = pw.Font.ttf(baseData);
+    final bold = pw.Font.ttf(boldData);
+    final doc = pw.Document(theme: pw.ThemeData.withFont(base: base, bold: bold));
+
+    doc.addPage(
+      pw.MultiPage(
+        pageFormat: PdfPageFormat.a4,
+        textDirection: arabic ? pw.TextDirection.rtl : pw.TextDirection.ltr,
+        build: (context) => [
+          pw.Header(
+            level: 0,
+            child: pw.Text(c.spec.name(arabic), style: pw.TextStyle(font: bold, fontSize: 18)),
+          ),
+          pw.Text(
+            arabic ? '${rows.length} بطاقة' : '${rows.length} cards',
+            style: const pw.TextStyle(fontSize: 10, color: PdfColors.grey700),
+          ),
+          pw.SizedBox(height: 10),
+          pw.Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              for (final r in rows)
+                pw.Container(
+                  width: 120,
+                  height: 64,
+                  padding: const pw.EdgeInsets.all(8),
+                  decoration: pw.BoxDecoration(
+                    border: pw.Border.all(color: PdfColors.grey500, width: 0.8),
+                    borderRadius: pw.BorderRadius.circular(6),
+                  ),
+                  child: pw.Column(
+                    crossAxisAlignment: pw.CrossAxisAlignment.start,
+                    children: [
+                      pw.Text(
+                        '${r[store.record.titleField] ?? ''}',
+                        style: pw.TextStyle(font: bold, fontSize: 11),
+                      ),
+                      pw.Spacer(),
+                      pw.Text(
+                        arabic
+                            ? 'الصف ${r['row'] ?? ''} · المقعد ${r['seat'] ?? ''}'
+                            : 'Row ${r['row'] ?? ''} · Seat ${r['seat'] ?? ''}',
+                        style: const pw.TextStyle(fontSize: 8, color: PdfColors.grey700),
+                      ),
+                    ],
+                  ),
+                ),
+            ],
+          ),
+        ],
+      ),
+    );
+
+    final dir = await getTemporaryDirectory();
+    final file = File(p.join(dir.path, '${c.spec.id}-seat-cards.pdf'));
+    await file.writeAsBytes(await doc.save());
+    return file;
+  } catch (_) {
+    return null;
+  }
+}
+
 Future<File> backupFile(AppController c) async {
   final dir = await getTemporaryDirectory();
   final file = File(p.join(dir.path, '${c.spec.id}-backup.json'));

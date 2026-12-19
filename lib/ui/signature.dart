@@ -479,7 +479,7 @@ class _WeekGridState extends State<_WeekGrid> {
   @override
   void initState() {
     super.initState();
-    final todayIndex = DateTime.now().weekday - 1;
+    final todayIndex = weekDayIndex(DateTime.now());
     // One column of context before today, so today is not jammed against the
     // left edge, and the days after it stay reachable by scrolling.
     final offset = (todayIndex - 1) * (_columnWidth + _gap);
@@ -503,21 +503,24 @@ class _WeekGridState extends State<_WeekGrid> {
     if (records.isEmpty) return const SizedBox.shrink();
     final now = DateTime.now();
     final today = DateTime(now.year, now.month, now.day);
-    final monday = today.subtract(Duration(days: now.weekday - 1));
-    final days = List.generate(7, (i) => monday.add(Duration(days: i)));
-    const namesEn = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+    // One week start for the whole app: Sunday. The strip, the day cards and
+    // the counter all come from weekStart, so a lesson on a Sunday lands in the
+    // first column instead of wrapping to the last.
+    final firstDay = weekStart(today);
+    final days = List.generate(7, (i) => firstDay.add(Duration(days: i)));
+    const namesEn = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
     const namesAr = [
+      'الأحد',
       'الاثنين',
       'الثلاثاء',
       'الأربعاء',
       'الخميس',
       'الجمعة',
       'السبت',
-      'الأحد',
     ];
 
-    final thisMonday = monday;
-    final lastMonday = monday.subtract(const Duration(days: 7));
+    final thisMonday = firstDay;
+    final lastMonday = firstDay.subtract(const Duration(days: 7));
     bool inWeek(DateTime d, DateTime start) {
       final end = start.add(const Duration(days: 7));
       return !d.isBefore(start) && d.isBefore(end);
@@ -605,10 +608,10 @@ class _WeekGridState extends State<_WeekGrid> {
                       padding: const EdgeInsets.all(8),
                       decoration: BoxDecoration(
                         color: p.ink.withValues(
-                          alpha: i == now.weekday - 1 ? 0.08 : 0.04,
+                          alpha: i == weekDayIndex(now) ? 0.08 : 0.04,
                         ),
                         borderRadius: BorderRadius.circular(12),
-                        border: i == now.weekday - 1
+                        border: i == weekDayIndex(now)
                             ? Border.all(color: p.primary, width: 1.5)
                             : null,
                       ),
@@ -624,7 +627,7 @@ class _WeekGridState extends State<_WeekGrid> {
                                   fontWeight: FontWeight.w800,
                                 ),
                               ),
-                              if (i == now.weekday - 1) ...[
+                              if (i == weekDayIndex(now)) ...[
                                 const SizedBox(width: 4),
                                 Container(
                                   width: 6,
@@ -698,12 +701,12 @@ class _WeekGridState extends State<_WeekGrid> {
                       d.day == days[i].day;
                 }).length,
             ],
-            todayIndex: now.weekday - 1,
+            todayIndex: weekDayIndex(now),
             colour: p.primary,
             track: p.ink.withValues(alpha: 0.06),
             names: arabic
-                ? const ['اث', 'ثل', 'أر', 'خم', 'جم', 'سب', 'أح']
-                : const ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'],
+                ? const ['أح', 'اث', 'ثل', 'أر', 'خم', 'جم', 'سب']
+                : const ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'],
           ),
           if (lastWeek.isNotEmpty)
             Align(

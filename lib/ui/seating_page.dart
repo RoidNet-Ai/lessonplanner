@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../app.dart';
 import '../core/theme.dart';
 import '../data/spec.dart';
+import '../report/export.dart';
 import 'seat_class.dart';
 
 /// The seating tool: the room as a grid, the two rules the app can check, and
@@ -94,10 +95,28 @@ class SeatingPage extends StatelessWidget {
           arabic ? store.record.many(true) : store.record.many(false),
         ),
       ),
-      floatingActionButton: FloatingActionButton.extended(
-        onPressed: () => showSeatClassSheet(context, storeId: store!.id),
-        icon: const Icon(Icons.event_seat_outlined),
-        label: Text(arabic ? 'أجلس الصف' : 'Seat the class'),
+      floatingActionButton: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.end,
+        children: [
+          FloatingActionButton.small(
+            heroTag: 'seat-cards',
+            tooltip: arabic ? 'بطاقات المقاعد' : 'Print seat cards',
+            onPressed: () async {
+              final file = await buildSeatCards(c, store!.id);
+              if (file == null) return;
+              await shareFile(file, subject: c.spec.name(arabic));
+            },
+            child: const Icon(Icons.print_outlined),
+          ),
+          const SizedBox(height: 10),
+          FloatingActionButton.extended(
+            heroTag: 'seat-class',
+            onPressed: () => showSeatClassSheet(context, storeId: store!.id),
+            icon: const Icon(Icons.event_seat_outlined),
+            label: Text(arabic ? 'أجلس الصف' : 'Seat the class'),
+          ),
+        ],
       ),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 12, 16, 96),

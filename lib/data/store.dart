@@ -93,12 +93,30 @@ String isoDate(DateTime date) {
 /// rather than going stale on the day the spec was written. A card that
 /// reserves height and shows nothing is the empty screen the examples exist to
 /// prevent.
+
+/// The week starts on Sunday, in one place. A week strip, the day cards above it
+/// and the "this week" counter all read this, so they cannot disagree about
+/// which day the week begins on.
+const int weekStartsOn = DateTime.sunday;
+
+/// The first day of the week that contains [day], at midnight.
+DateTime weekStart(DateTime day) {
+  final d = DateTime(day.year, day.month, day.day);
+  return d.subtract(Duration(days: d.weekday % 7));
+}
+
+/// A day's column in a Sunday-first week: Sunday is 0, Saturday is 6.
+int weekDayIndex(DateTime day) => day.weekday % 7;
+
 String resolveExampleDate(String token) {
   final now = DateTime.now();
   final today = DateTime(now.year, now.month, now.day);
   var base = today;
   var rest = token.substring(1);
   if (rest.startsWith('monday')) {
+    // The token names Monday, so this stays Monday even though the app's week
+    // now starts on Sunday: a seed that says @monday means that weekday, not
+    // "the first day of the week".
     base = today.subtract(Duration(days: today.weekday - 1));
     rest = rest.substring('monday'.length);
   } else if (rest.startsWith('today')) {
@@ -377,13 +395,13 @@ class AppController extends ChangeNotifier {
   int countThisWeek() {
     final now = DateTime.now();
     final today = DateTime(now.year, now.month, now.day);
-    final monday = today.subtract(Duration(days: today.weekday - 1));
-    final sunday = monday.add(const Duration(days: 6));
+    final first = weekStart(today);
+    final last = first.add(const Duration(days: 6));
     return records.where((r) {
       final date = parseDate(r[spec.record.dateField]);
       if (date == null) return false;
       final day = DateTime(date.year, date.month, date.day);
-      return !day.isBefore(monday) && !day.isAfter(sunday);
+      return !day.isBefore(first) && !day.isAfter(last);
     }).length;
   }
 
