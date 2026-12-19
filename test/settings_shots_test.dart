@@ -11,6 +11,7 @@ import 'package:lessonplanner/core/theme.dart';
 import 'package:lessonplanner/data/store.dart';
 import 'package:lessonplanner/ui/settings_page.dart';
 import 'package:lessonplanner/ui/tools_page.dart';
+import 'package:lessonplanner/ui/record_editor.dart';
 
 Future<void> _loadFonts() async {
   final en = FontLoader('Noto Sans')
