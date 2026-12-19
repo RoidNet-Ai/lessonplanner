@@ -1,13 +1,13 @@
 {
  "id": "lessonplanner",
  "package": "com.roidnet.lessonplanner",
- "nameEn": "Lesson Planner: Teacher",
- "nameAr": "مخطط الدروس للمعلم",
- "shortNameEn": "Lesson Planner",
- "taglineEn": "Units, lessons and objectives, planned and exported",
- "taglineAr": "الوحدات والدروس والأهداف، مخططة ومصدّرة",
- "descriptionEn": "A lesson planner for one teacher: units, lessons, objectives, standards, resources and homework per class, with a weekly view and a CSV or PDF for the file. Offline, no account, Arabic and English.",
- "readmeEn": "Plan a unit as a list of lessons with an objective each, tag the standard it covers, and keep the homework and resources with the lesson. The week view shows what you teach next, and the export gives an administrator the document they ask for. No account, no server, no analytics.",
+ "nameEn": "Teacher Kit: Plan, Seat, Mark",
+ "nameAr": "حقيبة المعلم: خطط ومقاعد",
+ "shortNameEn": "Teacher Kit",
+ "taglineEn": "The week plan, the seating and the marking, in one place",
+ "taglineAr": "خطة الأسبوع والجلوس والتقييم في مكان واحد",
+ "descriptionEn": "A teacher's kit: the week plan with minutes a day, the classroom seating with keep-apart and front-row rules, and a marking grid whose weighted total shows its own arithmetic. Offline, no account, Arabic and English.",
+ "readmeEn": "Plan a unit as lessons with an objective each, seat a class on a grid that warns before you print, and mark against criteria with weights. One home shows the day, and each of the three tools works on its own records. No account, no server, no analytics.",
  "motif": "notebook",
  "homeVariant": "hero",
  "defaultCurrency": "USD",
@@ -567,21 +567,33 @@
  "tabs": [
   {
    "id": "home",
-   "labelEn": "Week",
-   "labelAr": "الأسبوع",
+   "labelEn": "Today",
+   "labelAr": "اليوم",
    "icon": "week"
   },
   {
    "id": "records",
-   "labelEn": "Lessons",
-   "labelAr": "الدروس",
+   "labelEn": "Plan",
+   "labelAr": "الخطة",
    "icon": "book"
   },
   {
-   "id": "library",
-   "labelEn": "Library",
-   "labelAr": "المكتبة",
-   "icon": "book"
+   "id": "seating",
+   "labelEn": "Seats",
+   "labelAr": "المقاعد",
+   "icon": "grid"
+  },
+  {
+   "id": "rubric",
+   "labelEn": "Rubric",
+   "labelAr": "السلّم",
+   "icon": "rules"
+  },
+  {
+   "id": "tools",
+   "labelEn": "Tools",
+   "labelAr": "الأدوات",
+   "icon": "tools"
   },
   {
    "id": "settings",
@@ -691,5 +703,297 @@
    "exportTitle": "تصدير الخطط",
    "exportBody": "ملف واحد فيه كل درس وفصله وأهدافه. CSV يفتح في جدول، وPDF هو ما تطبعه."
   }
- }
+ },
+ "shortNameAr": "حقيبة المعلم",
+ "extraStores": [
+  {
+   "id": "students",
+   "record": {
+    "oneEn": "Student",
+    "oneAr": "طالب",
+    "manyEn": "Students",
+    "manyAr": "طلاب",
+    "titleField": "student",
+    "amountField": "",
+    "dateField": "added",
+    "groupField": "pair",
+    "doneField": ""
+   },
+   "fields": [
+    {
+     "id": "student",
+     "type": "text",
+     "labelEn": "Student",
+     "labelAr": "الطالب",
+     "required": true,
+     "hintEn": "Name or initials",
+     "hintAr": "الاسم أو الأحرف"
+    },
+    {
+     "id": "row",
+     "type": "number",
+     "labelEn": "Row",
+     "labelAr": "الصف",
+     "hintEn": "1 is the front",
+     "hintAr": "١ هو المقدمة"
+    },
+    {
+     "id": "seat",
+     "type": "number",
+     "labelEn": "Seat",
+     "labelAr": "المقعد",
+     "hintEn": "Left to right",
+     "hintAr": "من اليسار لليمين"
+    },
+    {
+     "id": "pair",
+     "type": "text",
+     "labelEn": "Keep apart from",
+     "labelAr": "يُفرَّق عن",
+     "hintEn": "Same word for a pair that must not sit together",
+     "hintAr": "الكلمة نفسها للطالبين اللذين يجب تفريقهما"
+    },
+    {
+     "id": "front",
+     "type": "bool",
+     "labelEn": "Needs the front",
+     "labelAr": "يحتاج المقدمة"
+    },
+    {
+     "id": "added",
+     "type": "date",
+     "labelEn": "Date added",
+     "labelAr": "تاريخ الإضافة"
+    },
+    {
+     "id": "notes",
+     "type": "text",
+     "labelEn": "Note",
+     "labelAr": "ملاحظة",
+     "hintEn": "What the plan must respect",
+     "hintAr": "ما يجب أن تحترمه الخطة"
+    }
+   ],
+   "examples": [
+    {
+     "id": "e1",
+     "student": "Ali Hassan",
+     "row": 1,
+     "seat": 2,
+     "pair": "",
+     "front": true,
+     "added": "@today-4",
+     "notes": "Needs the front row"
+    },
+    {
+     "id": "e2",
+     "student": "Mariam Yusuf",
+     "row": 1,
+     "seat": 1,
+     "pair": "",
+     "front": true,
+     "added": "@today-4",
+     "notes": ""
+    },
+    {
+     "id": "e3",
+     "student": "Omar Khalid",
+     "row": 2,
+     "seat": 1,
+     "pair": "quiet",
+     "front": false,
+     "added": "@today-4",
+     "notes": ""
+    },
+    {
+     "id": "e4",
+     "student": "Layla Nasser",
+     "row": 2,
+     "seat": 2,
+     "pair": "quiet",
+     "front": false,
+     "added": "@today-4",
+     "notes": ""
+    },
+    {
+     "id": "e5",
+     "student": "Yousef Amin",
+     "row": 3,
+     "seat": 1,
+     "pair": "",
+     "front": false,
+     "added": "@today-4",
+     "notes": ""
+    },
+    {
+     "id": "e6",
+     "student": "Sara Idris",
+     "row": 3,
+     "seat": 2,
+     "pair": "",
+     "front": false,
+     "added": "@today-4",
+     "notes": ""
+    },
+    {
+     "id": "e7",
+     "student": "Hana Saleh",
+     "row": 2,
+     "seat": 3,
+     "pair": "",
+     "front": false,
+     "added": "@today-4",
+     "notes": ""
+    },
+    {
+     "id": "e8",
+     "student": "Karim Adel",
+     "row": 3,
+     "seat": 3,
+     "pair": "",
+     "front": false,
+     "added": "@today-4",
+     "notes": ""
+    }
+   ],
+   "screen": "grid"
+  },
+  {
+   "id": "criteria",
+   "record": {
+    "oneEn": "Criterion",
+    "oneAr": "معيار",
+    "manyEn": "Criteria",
+    "manyAr": "معايير",
+    "titleField": "criterion",
+    "amountField": "weight",
+    "dateField": "date",
+    "groupField": "task",
+    "doneField": "published"
+   },
+   "fields": [
+    {
+     "id": "criterion",
+     "type": "text",
+     "labelEn": "Criterion",
+     "labelAr": "المعيار",
+     "required": true,
+     "hintEn": "Argument and evidence",
+     "hintAr": "الحجة والدليل"
+    },
+    {
+     "id": "task",
+     "type": "text",
+     "labelEn": "Assignment",
+     "labelAr": "التكليف",
+     "required": true,
+     "hintEn": "Essay 2, lab report",
+     "hintAr": "المقال ٢، تقرير المختبر"
+    },
+    {
+     "id": "weight",
+     "type": "number",
+     "labelEn": "Weight %",
+     "labelAr": "الوزن %",
+     "hintEn": "Share of the total",
+     "hintAr": "حصة من المجموع"
+    },
+    {
+     "id": "level",
+     "type": "number",
+     "labelEn": "Level (1-4)",
+     "labelAr": "المستوى (١-٤)",
+     "hintEn": "Band the work reached",
+     "hintAr": "المستوى الذي بلغه العمل"
+    },
+    {
+     "id": "band1",
+     "type": "text",
+     "labelEn": "Band 1 means",
+     "labelAr": "المستوى ١ يعني",
+     "hintEn": "What is missing",
+     "hintAr": "ما هو ناقص"
+    },
+    {
+     "id": "band4",
+     "type": "text",
+     "labelEn": "Band 4 means",
+     "labelAr": "المستوى ٤ يعني",
+     "hintEn": "What excellent looks like",
+     "hintAr": "كيف يبدو الممتاز"
+    },
+    {
+     "id": "date",
+     "type": "date",
+     "labelEn": "Date",
+     "labelAr": "التاريخ"
+    },
+    {
+     "id": "published",
+     "type": "bool",
+     "labelEn": "Shared with students",
+     "labelAr": "شورك مع الطلاب"
+    },
+    {
+     "id": "notes",
+     "type": "text",
+     "labelEn": "Feedback",
+     "labelAr": "ملاحظة",
+     "hintEn": "One sentence the student can act on",
+     "hintAr": "جملة يمكن للطالب العمل بها"
+    }
+   ],
+   "examples": [
+    {
+     "id": "1",
+     "criterion": "Thesis and argument",
+     "task": "Persuasive essay",
+     "weight": 30,
+     "level": 4,
+     "band1": "No clear position stated",
+     "band4": "Position stated and sustained with evidence",
+     "date": "@today",
+     "published": true,
+     "notes": ""
+    },
+    {
+     "id": "2",
+     "criterion": "Use of evidence",
+     "task": "Persuasive essay",
+     "weight": 30,
+     "level": 3,
+     "band1": "No sources used",
+     "band4": "Sources chosen and quoted accurately",
+     "date": "@today",
+     "published": true,
+     "notes": ""
+    },
+    {
+     "id": "3",
+     "criterion": "Organisation",
+     "task": "Persuasive essay",
+     "weight": 20,
+     "level": 3,
+     "band1": "No paragraphing",
+     "band4": "Paragraphs build the argument step by step",
+     "date": "@today",
+     "published": false,
+     "notes": ""
+    },
+    {
+     "id": "4",
+     "criterion": "Language and grammar",
+     "task": "Persuasive essay",
+     "weight": 20,
+     "level": 4,
+     "band1": "Frequent errors block meaning",
+     "band4": "Accurate, varied sentences",
+     "date": "@today",
+     "published": false,
+     "notes": ""
+    }
+   ],
+   "screen": "rubric"
+  }
+ ]
 }

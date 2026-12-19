@@ -172,6 +172,14 @@ class AppController extends ChangeNotifier {
   /// shows a marker while this holds, so example data can never be mistaken
   /// for the user's own.
   bool examplesActive = false;
+
+  /// The app's other record collections, by store id. Empty for every app that
+  /// declares none, which is most of them.
+  final Map<String, List<Map<String, dynamic>>> extraRecords = {};
+
+  /// True while a store still shows the spec's examples, so the same marker
+  /// that guards the primary set guards these.
+  final Map<String, bool> extraExamplesActive = {};
   Map<String, bool> taskState = {};
 
   static Future<AppController> load() async {
@@ -200,6 +208,27 @@ class AppController extends ChangeNotifier {
       }).toList();
       controller.examplesActive = true;
       await prefs.setBool('examples_seeded', true);
+    }
+    for (final store in controller.spec.extraStores) {
+      final saved = controller._decodeRecords(prefs.getString('records_${store.id}'));
+      if (saved.isNotEmpty) {
+        controller.extraRecords[store.id] = saved;
+        continue;
+      }
+      if (store.examples.isEmpty) {
+        controller.extraRecords[store.id] = [];
+        continue;
+      }
+      controller.extraRecords[store.id] = store.examples.map((e) {
+        final resolved = <String, dynamic>{};
+        e.forEach((k, v) {
+          resolved[k] =
+              v is String && v.startsWith('@') ? resolveExampleDate(v) : v;
+        });
+        return resolved;
+      }).toList();
+      controller.extraExamplesActive[store.id] = true;
+      await prefs.setBool('extra_seeded_${store.id}', true);
     }
     return controller;
   }
@@ -398,6 +427,49 @@ class AppController extends ChangeNotifier {
 
   Future<void> _persistRecords() async {
     await _prefs.setString('records', jsonEncode(records));
+  }
+
+  // Second stores ----------------------------------------------------------
+
+  ExtraStoreSpec? extraStore(String storeId) {
+    for (final s in spec.extraStores) {
+      if (s.id == storeId) return s;
+    }
+    return null;
+  }
+
+  List<Map<String, dynamic>> extraRecordsOf(String storeId) =>
+      extraRecords[storeId] ?? const [];
+
+  bool extraExamplesOn(String storeId) => extraExamplesActive[storeId] == true;
+
+  /// One write for a whole store, for an action that seats or marks a class at
+  /// once: a save per row would be a rebuild of the grid per row.
+  Future<void> replaceExtra(String storeId, List<Map<String, dynamic>> next) async {
+    extraRecords[storeId] = next;
+    extraExamplesActive[storeId] = false;
+    await _prefs.setString('records_$storeId', jsonEncode(next));
+    notifyListeners();
+  }
+
+  Future<void> saveExtra(String storeId, Map<String, dynamic> record) async {
+    extraExamplesActive[storeId] = false;
+    final rows = extraRecords.putIfAbsent(storeId, () => []);
+    final id = record['id'];
+    final index = rows.indexWhere((r) => r['id'] == id);
+    if (index >= 0) {
+      rows[index] = record;
+    } else {
+      rows.add(record);
+    }
+    await _prefs.setString('records_$storeId', jsonEncode(rows));
+    notifyListeners();
+  }
+
+  Future<void> deleteExtra(String storeId, String id) async {
+    extraRecords[storeId]?.removeWhere((r) => r['id'] == id);
+    await _prefs.setString('records_$storeId', jsonEncode(extraRecordsOf(storeId)));
+    notifyListeners();
   }
 
   bool get atFreeLimit => records.length >= spec.freeLimit;

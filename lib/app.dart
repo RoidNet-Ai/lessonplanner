@@ -9,6 +9,8 @@ import 'ui/home_page.dart';
 import 'ui/intro.dart';
 import 'ui/library_page.dart';
 import 'ui/records_page.dart';
+import 'ui/rubric_page.dart';
+import 'ui/seating_page.dart';
 import 'ui/settings_page.dart';
 import 'ui/tools_page.dart';
 
@@ -161,6 +163,8 @@ class _RootShellState extends State<RootShell> {
           'library' => const LibraryPage(),
           'tools' => const ToolsPage(),
           'settings' => const SettingsPage(),
+          'seating' => const SeatingPage(),
+          'rubric' => const RubricPage(),
           _ => const HomePage(),
         };
     final pages = [for (final t in tabs) pageFor(t.id)];
