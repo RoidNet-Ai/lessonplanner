@@ -31,7 +31,7 @@ No account, no server, no analytics.
 - CSV and PDF export for the file
 - Arabic and English, offline
 
-Free for up to 25 lessons. One purchase removes the ads and lifts that limit.
+The app holds up to 25 lessons as it stands. The one-time Pro unlock removes the ads and lifts that limit.
 
 Arabic:
 
@@ -47,7 +47,7 @@ Arabic:
 - تصدير CSV وPDF للملف
 - العربية والإنجليزية، دون إنترنت
 
-مجاني حتى 25 درساً. عملية شراء واحدة تزيل الإعلانات وترفع هذا الحد.
+يحفظ التطبيق ما يصل إلى 25 درساً كما هو. وفتح Pro لمرة واحدة يزيل الإعلانات ويرفع هذا الحد.
 
 ## App Store
 
@@ -63,8 +63,8 @@ Arabic:
 
 ### Keywords (limit 100 characters, comma separated, no spaces after commas)
 
-    EN  lesson planner,teacher plan,unit plan,objectives,standards,weekly plan,offline
-    AR  مخطط الدروس,خطة المعلم,خطة وحدة,أهداف,معايير,خطة أسبوعية,دون إنترنت
+    EN  standards,curriculum,weekly,resources,homework,class,offline,arabic
+    AR  دروس,أهداف,معايير,منهج,أسبوعي,موارد,واجب,صف,دون,إنترنت,عربي
 
 ### Description
 
@@ -76,7 +76,7 @@ two blocks. No separate text is kept, so the two stores cannot drift.
 - Contains ads: yes, a banner. It is non-personalised only, and the app requests
   no tracking permission, so the page states no tracking and no ATT prompt.
 - In-app purchases: one, `pro_lifetime`, a one-time 6.99 USD unlock. It removes
-  the ads and lifts the free limit of 25 lessons.
+  the ads and lifts the limit of 25 lessons.
 - No account, no sign-in, no server, no analytics. Works offline.
 
 ## What this copy does not claim
