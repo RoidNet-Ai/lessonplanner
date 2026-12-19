@@ -1,4 +1,4 @@
-# Store copy: Lesson Planner: Teacher
+# Store copy: Teacher Kit: Plan, Seat, Mark
 
 The listing text for this app, English and Arabic side by side. Paste each block
 as it stands; nothing here is a translation of a block that will be rewritten.
@@ -7,45 +7,49 @@ as it stands; nothing here is a translation of a block that will be rewritten.
 
 ### Title (limit 30)
 
-    EN  Lesson Planner: Teacher
-    AR  مخطط الدروس للمعلم
+    EN  Teacher Kit: Plan, Seat, Mark
+    AR  حقيبة المعلم: خطط ومقاعد
 
 ### Short description (limit 80)
 
-    EN  Units, lessons and objectives, planned and exported.
-    AR  الوحدات والدروس والأهداف، مخططة ومصدّرة.
+    EN  The week plan, the seating and the marking, in one app.
+    AR  خطة الأسبوع والجلوس والتقييم في تطبيق واحد.
 
 ### Full description (limit 4000)
 
 English:
 
-Lesson Planner holds a unit as a list of lessons, each with its objective, the standard it covers, its resources and its homework.
+Teacher Kit is three things a teacher does every week, in one app: the plan, the seating, and the marking.
 
-The week view shows what you teach next, lesson by lesson, and the export gives an administrator the document they ask for as CSV or PDF.
+The plan holds a unit as lessons with an objective, a standard, the resources and the homework each one needs, and shows the week with the minutes each day runs to. Copy last week's plan and change what moved.
 
-No account, no server, no analytics.
+The seating arranges the class on a grid. A keep-apart pair that ends up side by side is flagged before you print, and so is a student who needs the front being put at the back. The screen counts the room, the seats per row and the three rules with their numbers, so what you see is what you can defend.
 
-- Units, lessons and an objective per lesson
-- Standards, resources and homework kept with the lesson
-- A week view of what you teach next
-- CSV and PDF export for the file
-- Arabic and English, offline
+The rubric is the marking grid: criteria down the side, four bands across, a weight for each. The weighted total is printed with its own arithmetic beside it, which is what a mark has to have when a student or a parent asks.
+
+- One home that shows today: the lessons and the minutes they run
+- Week plan with minutes per day and copy last week's plan
+- Seating grid with keep-apart and front-row warnings, and the room counted
+- Rubric with a weighted total and the sum that produced it
+- Arabic and English, offline, no account
 
 The app holds up to 25 lessons as it stands. The one-time Pro unlock removes the ads and lifts that limit.
 
 Arabic:
 
-يحفظ مخطط الدروس الوحدة قائمةَ دروس، لكل درس هدفه والمعيار الذي يغطيه وموارده وواجبه.
+حقيبة المعلم ثلاث مهام يقوم بها المعلم كل أسبوع في تطبيق واحد: الخطة، والجلوس، والتقييم.
 
-ويعرض عرض الأسبوع ما تدرّسه تالياً درساً بدرس، ويعطي التصدير الإدارة المستند الذي تطلبه بصيغة CSV أو PDF.
+تحفظ الخطة الوحدة دروساً، لكل درس هدفه ومعياره وموارده وواجبه، وتعرض الأسبوع بدقائق كل يوم. انسخ خطة الأسبوع الماضي وغيّر ما تغيّر.
 
-لا حساب، ولا خادم، ولا تحليلات.
+يرتّب الجلوس الصف على شبكة. ويُنبَّه قبل الطباعة إلى كل ثنائي مطلوب تفريقه إذا جلسا متجاورين، وإلى الطالب الذي يحتاج المقدمة إذا وُضع في المؤخرة. وتحصي الشاشة الغرفة والمقاعد في كل صف والقواعد الثلاث بأرقامها، فما تراه هو ما تستطيع الدفاع عنه.
 
-- وحدات ودروس وهدف لكل درس
-- المعايير والموارد والواجب محفوظة مع الدرس
-- عرض أسبوعي لما تدرّسه تالياً
-- تصدير CSV وPDF للملف
-- العربية والإنجليزية، دون إنترنت
+وسلّم التقييم شبكة التصحيح: المعايير في جانب، وأربعة مستويات في الأعلى، ووزن لكل معيار. ويُطبع المجموع الموزون ومعه حسابه، وهو ما تحتاجه الدرجة إذا سأل طالب أو والد.
+
+- شاشة واحدة تعرض اليوم: الدروس ودقائقها
+- خطة أسبوعية بدقائق كل يوم ونسخ خطة الأسبوع الماضي
+- شبكة جلوس بتحذيرات التفريق والمقدمة، والغرفة محسوبة
+- سلّم تقييم بمجموع موزون والمجموع الذي أنتجه
+- العربية والإنجليزية، دون إنترنت، وبلا حساب
 
 يحفظ التطبيق ما يصل إلى 25 درساً كما هو. وفتح Pro لمرة واحدة يزيل الإعلانات ويرفع هذا الحد.
 
@@ -53,18 +57,18 @@ Arabic:
 
 ### Name (limit 30)
 
-    EN  Lesson Planner: Teacher
-    AR  مخطط الدروس للمعلم
+    EN  Teacher Kit: Plan, Seat, Mark
+    AR  حقيبة المعلم: خطط ومقاعد
 
 ### Subtitle (limit 30)
 
-    EN  Units, lessons and objectives
-    AR  وحدات ودروس وأهداف
+    EN  Plans, seating and rubrics
+    AR  خطط ومقاعد وسلالم تقييم
 
 ### Keywords (limit 100 characters, comma separated, no spaces after commas)
 
-    EN  standards,curriculum,weekly,resources,homework,class,offline,arabic
-    AR  دروس,أهداف,معايير,منهج,أسبوعي,موارد,واجب,صف,دون,إنترنت,عربي
+    EN  lessons,units,objectives,standards,curriculum,weekly,resources,homework,class,offline,arabic
+    AR  دروس,وحدات,أهداف,معايير,منهج,أسبوعي,موارد,واجب,صف,دون,إنترنت,عربي
 
 ### Description
 
