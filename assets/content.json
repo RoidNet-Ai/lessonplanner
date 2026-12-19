@@ -53,6 +53,34 @@
        "ar": "أضف درساً احتياطياً لكل وحدة"
       }
      ]
+    },
+    {
+     "id": "sequence",
+     "titleEn": "Sequence the unit before the first lesson",
+     "titleAr": "رتّب الوحدة قبل الدرس الأول",
+     "bodyEn": "Write the unit's five or six lessons in order, each with the one thing students should be able to do at its end. If two lessons have the same objective, one of them is practice, and naming it practice stops you planning the same lesson twice.",
+     "bodyAr": "اكتب دروس الوحدة الخمسة أو الستة بالترتيب، ولكل درس الشيء الواحد الذي ينبغي أن يستطيعه الطالب في نهايته. وإن تشابه هدفا درسين فأحدهما تدريب، وتسميته تدريباً تمنعك من تخطيط الدرس نفسه مرتين.",
+     "tasks": [
+      {
+       "id": "t1",
+       "en": "Write the unit's lessons in order with one outcome each",
+       "ar": "اكتب دروس الوحدة بالترتيب بهدف واحد لكل درس"
+      }
+     ]
+    },
+    {
+     "id": "assess",
+     "titleEn": "Plan the assessment second",
+     "titleAr": "خطّط التقييم ثانياً",
+     "bodyEn": "Write the assessment before the lessons that lead to it. A unit planned forwards usually ends with a test that asks for something no lesson taught; planned backwards, every lesson has a reason to exist.",
+     "bodyAr": "اكتب التقييم قبل الدروس التي تفضي إليه. الوحدة المخططة إلى الأمام تنتهي عادة باختبار يسأل عما لم يدرّسه درس، والمخططة إلى الخلف يكون لكل درس فيها سبب.",
+     "tasks": [
+      {
+       "id": "t1",
+       "en": "Write the assessment before the lessons",
+       "ar": "اكتب التقييم قبل الدروس"
+      }
+     ]
     }
    ]
   },
@@ -139,6 +167,159 @@
        "id": "t1",
        "en": "Keep pupil names out of lesson notes",
        "ar": "أبقِ أسماء الطلاب خارج ملاحظات الدرس"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "week",
+   "titleEn": "The week you actually teach",
+   "titleAr": "الأسبوع الذي تدرّسه فعلاً",
+   "subtitleEn": "Five lessons and the things that interrupt them",
+   "subtitleAr": "خمس حصص وما يعترضها",
+   "items": [
+    {
+     "id": "slack",
+     "titleEn": "Leave one lesson of slack",
+     "titleAr": "اترك حصة احتياطية",
+     "bodyEn": "A week planned to the minute breaks on the first fire drill. Plan four lessons and keep the fifth for the thing that ran long, and the unit finishes on time instead of finishing short.",
+     "bodyAr": "الأسبوع المخطط بالدقيقة ينكسر عند أول تجربة إخلاء. خطّط أربع حصص واحفظ الخامسة لما طال، فتنتهي الوحدة في وقتها بدل أن تنتهي ناقصة.",
+     "tasks": [
+      {
+       "id": "t1",
+       "en": "Leave one lesson unplanned as slack",
+       "ar": "اترك حصة واحدة غير مخططة كاحتياط"
+      }
+     ]
+    },
+    {
+     "id": "repeat",
+     "titleEn": "Copy last week, then change two things",
+     "titleAr": "انسخ الأسبوع الماضي ثم غيّر أمرين",
+     "bodyEn": "Most weeks repeat their shape: same classes, same rhythm. Copying last week's plan and changing the topic and the activity takes ten minutes; writing the week from an empty page takes forty and produces the same week.",
+     "bodyAr": "معظم الأسابيع تكرر شكلها: الصفوف نفسها والإيقاع نفسه. نسخ خطة الأسبوع الماضي وتغيير الموضوع والنشاط يستغرق عشر دقائق، وكتابة الأسبوع من صفحة فارغة تستغرق أربعين وتنتج الأسبوع نفسه.",
+     "tasks": [
+      {
+       "id": "t1",
+       "en": "Copy last week before you write anything new",
+       "ar": "انسخ الأسبوع الماضي قبل كتابة أي جديد"
+      }
+     ]
+    },
+    {
+     "id": "buffer",
+     "titleEn": "The lesson after a break",
+     "titleAr": "الدرس بعد العطلة",
+     "bodyEn": "The first lesson back is not a teaching lesson, whatever the plan says. Put retrieval of the last unit there rather than new content, and the new content lands in a class that remembers what it needs.",
+     "bodyAr": "الدرس الأول بعد العطلة ليس درس تعليم مهما قال المخطط. ضع فيه استرجاع الوحدة السابقة لا محتوى جديداً، فيصل المحتوى الجديد إلى صف يتذكر ما يحتاجه.",
+     "tasks": [
+      {
+       "id": "t1",
+       "en": "Put retrieval, not new content, in the first lesson back",
+       "ar": "ضع الاسترجاع لا المحتوى الجديد في أول درس بعد العطلة"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "plans",
+   "titleEn": "Plans that survive the year",
+   "titleAr": "خطط تصمد السنة",
+   "subtitleEn": "Write once, reuse next term",
+   "subtitleAr": "اكتب مرة وأعد الاستخدام الفصل القادم",
+   "items": [
+    {
+     "id": "resources",
+     "titleEn": "Name the resource, not the topic",
+     "titleAr": "سمِّ المورد لا الموضوع",
+     "bodyEn": "\"Worksheet 3.4, questions 1 to 6\" can be found next year; \"the fractions sheet\" cannot. A plan that names the file, the page and the link is a plan you can hand to a colleague or to yourself in twelve months.",
+     "bodyAr": "«ورقة العمل ٣٫٤، الأسئلة ١ إلى ٦» يمكن إيجادها العام القادم، و«ورقة الكسور» لا يمكن. الخطة التي تسمي الملف والصفحة والرابط خطة تسلمها لزميل أو لنفسك بعد عام.",
+     "tasks": [
+      {
+       "id": "t1",
+       "en": "Name the file and page for every resource",
+       "ar": "سمِّ الملف والصفحة لكل مورد"
+      }
+     ]
+    },
+    {
+     "id": "reflect",
+     "titleEn": "One line after the lesson",
+     "titleAr": "سطر بعد الدرس",
+     "bodyEn": "Thirty seconds after the lesson, write what you would change. The note is worth more than the plan, because next year the plan tells you what you intended and the note tells you what happened.",
+     "bodyAr": "ثلاثون ثانية بعد الدرس اكتب ما كنت ستغيّره. الملاحظة أنفع من الخطة، لأن الخطة تخبرك العام القادم بما نويت والملاحظة بما حدث.",
+     "tasks": [
+      {
+       "id": "t1",
+       "en": "Write one line after teaching it",
+       "ar": "اكتب سطراً بعد تدريس الدرس"
+      }
+     ]
+    },
+    {
+     "id": "standards",
+     "titleEn": "Tag the standard once",
+     "titleAr": "علّم المعيار مرة",
+     "bodyEn": "Attach the standard code to the lesson, not to the unit, and the coverage question answers itself at the end of term: which codes were taught, which were assessed, which never appeared.",
+     "bodyAr": "أرفق رمز المعيار بالدرس لا بالوحدة، فيجيب سؤال التغطية نفسه في نهاية الفصل: أي الرموز دُرست، وأيها قُيّم، وأيها لم يظهر.",
+     "tasks": [
+      {
+       "id": "t1",
+       "en": "Tag each lesson with its standard code",
+       "ar": "علّم كل درس برمز معياره"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "handover",
+   "titleEn": "A plan someone else can teach",
+   "titleAr": "خطة يستطيع غيرك تدريسها",
+   "subtitleEn": "Cover, sickness, and the file you leave behind",
+   "subtitleAr": "التغطية والمرض والملف الذي تتركه",
+   "items": [
+    {
+     "id": "cover",
+     "titleEn": "One page a cover teacher can run",
+     "titleAr": "صفحة يديرها البديل",
+     "bodyEn": "The cover page is not the unit plan: it is today's lesson, the resources, the two students who need a nudge and what to do if the class finishes early. A cover teacher with the unit plan will teach the wrong lesson confidently.",
+     "bodyAr": "صفحة التغطية ليست خطة الوحدة: هي درس اليوم والموارد والطالبان اللذان يحتاجان دفعة وما يُفعل إن انتهى الصف مبكراً. والبديل الذي بيده خطة الوحدة سيدرّس الدرس الخطأ بثقة.",
+     "tasks": [
+      {
+       "id": "t1",
+       "en": "Write the cover page from today's lesson",
+       "ar": "اكتب صفحة التغطية من درس اليوم"
+      }
+     ]
+    },
+    {
+     "id": "files",
+     "titleEn": "Where the files live",
+     "titleAr": "أين تعيش الملفات",
+     "bodyEn": "A plan that points at a file nobody can find is a plan without resources. Keep the resource folder named the same way as the unit, and the pointer in the plan resolves a year later.",
+     "bodyAr": "الخطة التي تشير إلى ملف لا يجده أحد خطة بلا موارد. أبقِ مجلد الموارد مسمّى كاسم الوحدة، فيصل مؤشر الخطة بعد عام.",
+     "tasks": [
+      {
+       "id": "t1",
+       "en": "Name the folder the way you name the unit",
+       "ar": "سمِّ المجلد كما تسمي الوحدة"
+      }
+     ]
+    },
+    {
+     "id": "archive",
+     "titleEn": "Archive the year, do not delete it",
+     "titleAr": "أرشِف السنة ولا تحذفها",
+     "bodyEn": "The plan you taught this year is next year's first draft. Keep it by year and unit, and the second time through a course takes a third of the time the first one did.",
+     "bodyAr": "خطة هذه السنة هي مسودة العام القادم الأولى. احفظها بالسنة والوحدة، فتأخذ المرة الثانية في المقرر ثلث وقت الأولى.",
+     "tasks": [
+      {
+       "id": "t1",
+       "en": "Archive this year's plans by unit",
+       "ar": "أرشِف خطط هذه السنة بالوحدة"
       }
      ]
     }
