@@ -1,3 +1,4 @@
+@Tags(['shots'])
 // Captures for the two tools a merged app adds. The spec's own examples seed
 // both stores, so these images show what a teacher sees on a first run.
 // Lives beside the wrapper because a rebuild rewrites test/ from the engine.

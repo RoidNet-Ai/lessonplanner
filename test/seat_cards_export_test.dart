@@ -1,3 +1,4 @@
+@Tags(['shots'])
 // Builds the seat-card PDF from a class big enough to break a page, and leaves
 // the file where it can be rendered and read. A print layout is the kind of
 // thing that is wrong in ways nobody sees until a teacher has sixty sheets.

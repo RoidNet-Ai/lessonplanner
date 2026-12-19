@@ -1,0 +1,12 @@
+# The capture tests are the slow half of this suite: each one pumps a full screen
+# and compares a 1170x4800 golden, and running all fourteen beside the unit tests
+# exhausts this machine - the Dart compiler dies loading them in parallel, and
+# serially the run does not finish. They are tagged shots and skipped by default
+# so `flutter test` stays a fast, runnable whole: a suite nobody can run in one
+# go stops catching tests that break each other.
+#
+# Everything, both halves, one command:  tool/test_all.sh
+# The captures alone:                     flutter test --run-skipped --tags shots
+tags:
+  shots:
+    skip: "capture test: flutter test --run-skipped --tags shots, or tool/test_all.sh"

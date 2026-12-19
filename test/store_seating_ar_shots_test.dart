@@ -1,3 +1,4 @@
+@Tags(['shots'])
 // The same tool in Arabic, its own file and its own golden.
 // ignore_for_file: unused_element, unused_import
 import 'dart:convert';
