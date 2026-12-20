@@ -31,7 +31,7 @@
      "titleEn": "An objective is observable",
      "titleAr": "الهدف قابل للملاحظة",
      "bodyEn": "'Understand fractions' cannot be seen. 'Add fractions with unlike denominators, six of eight correct' can be checked in five minutes and tells you whether to move on.",
-     "bodyAr": "«يفهم الكسور» لا يمكن رؤيتها. «يجمع كسوراً بمقامات مختلفة، ستة من ثمانية صحيحة» يمكن التحقق منها في خمس دقائق وتخبرك هل تنتقل أم لا.",
+     "bodyAr": "«يفهم الكسور» لا يمكن ملاحظته. «يجمع كسوراً بمقامات مختلفة، ستة من ثمانية صحيحة» يمكن التحقق منها في خمس دقائق وتخبرك هل تنتقل أم لا.",
      "tasks": [
       {
        "id": "t1",
@@ -124,7 +124,7 @@
      "titleEn": "The exit ticket decides tomorrow",
      "titleAr": "تذكرة الخروج تحدد الغد",
      "bodyEn": "One question at the door, collected, sorted into three piles. The pile size tells you whether tomorrow is new material, a re-teach, or a small group.",
-     "bodyAr": "سؤال واحد عند الباب، يُجمع ويُفرز في ثلاث كومة. حجم الكومة يخبرك هل الغد مادة جديدة أم إعادة تعليم أم مجموعة صغيرة.",
+     "bodyAr": "سؤال واحد عند الباب، يُجمع ويُفرز في ثلاث كوم. حجم الكومة يخبرك هل الغد مادة جديدة أم إعادة تعليم أم مجموعة صغيرة.",
      "tasks": [
       {
        "id": "t1",
@@ -300,7 +300,7 @@
      "titleEn": "Where the files live",
      "titleAr": "أين تعيش الملفات",
      "bodyEn": "A plan that points at a file nobody can find is a plan without resources. Keep the resource folder named the same way as the unit, and the pointer in the plan resolves a year later.",
-     "bodyAr": "الخطة التي تشير إلى ملف لا يجده أحد خطة بلا موارد. أبقِ مجلد الموارد مسمّى كاسم الوحدة، فيصل مؤشر الخطة بعد عام.",
+     "bodyAr": "الخطة التي تشير إلى ملف لا يجده أحد خطة بلا موارد. أبقِ مجلد الموارد مسمّى كاسم الوحدة، فيتحقق مؤشر الخطة بعد عام.",
      "tasks": [
       {
        "id": "t1",
