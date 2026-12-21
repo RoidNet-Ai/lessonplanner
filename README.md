@@ -1,18 +1,16 @@
-# Teacher Kit: Plan, Seat, Mark
+# Teacher Kit lives in RoidNet-Ai/attendance
 
-The week plan, the seating and the marking, in one place
+Superseded by the merge on 2026-12-19, and marked here on 2026-12-21.
 
-Plan a unit as lessons with an objective each, seat a class on a grid that warns before you print, and mark against criteria with weights. One home shows the day, and each of the three tools works on its own records. No account, no server, no analytics.
+The week plan, the seating and the marking are one app: **Teacher Kit: Plan, Seat, Mark**, package `com.roidnet.attendance`, in
+https://github.com/RoidNet-Ai/attendance.
 
-- Package: `com.roidnet.lessonplanner`
-- Repo: `lessonplanner`
-- Ads and purchases are wired but inert until their ids exist: an empty id
-  means no ad is requested and billing stays unconfigured.
+This repository still holds a full copy of that app under `com.roidnet.lessonplanner`. Two packages carrying one app is two
+listings waiting to happen, so this one must not be built:
 
-## Build
+- `.github/workflows/android_release.yml.disabled` was the release build, and it is disabled by its extension.
+- `codemagic.yaml.disabled` was the Codemagic configuration, disabled the same way.
+- `check.yml` and `tests-intact.yml` still run. They test, they publish nothing.
 
-```
-flutter pub get
-flutter analyze
-flutter test
-```
+The code stays as the record of the merge; the canonical tree is attendance. His note on 19 December said to merge this app into
+the one he numbered 23 on the review page, which is attendance.
