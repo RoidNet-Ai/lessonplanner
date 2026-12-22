@@ -79,4 +79,34 @@ void main() {
       expect(ar(key, 3), isNot(ar(key, 11)), reason: '$key reads the same at 3 and 11');
     }
   });
+
+  group('the front row line, three counts composed', () {
+    String line(int total, int needs, int misplaced) =>
+        '${countedNoun(true, 'frontTotal', total)}، ${countedNoun(true, 'frontNeeds', needs)}، ${countedNoun(true, 'frontMisplaced', misplaced)}';
+    test('one in a class of one, in the wrong row', () {
+      expect(line(1, 1, 1), 'طالب واحد، واحد منهم يحتاجها، وواحد منهم في غير موضعه');
+    });
+    test('one of five, in the wrong row', () {
+      expect(line(5, 1, 1), '5 طلاب، واحد منهم يحتاجها، وواحد منهم في غير موضعه');
+    });
+    test('two of five', () {
+      expect(line(5, 2, 2), '5 طلاب، طالبان يحتاجانها، واثنان منهم في غير موضعه');
+    });
+    test('three of five', () {
+      expect(line(5, 3, 1), '5 طلاب، 3 منهم يحتاجونها، وواحد منهم في غير موضعه');
+    });
+    test('eleven of thirty', () {
+      expect(line(30, 11, 2), '30 طالباً، 11 منهم يحتاجها، واثنان منهم في غير موضعه');
+    });
+    test('nobody misplaced keeps the sentence without a count', () {
+      final line = '${countedNoun(true, 'frontTotal', 5)}، ${countedNoun(true, 'frontNeeds', 2)}، ولا أحد منهم في غير موضعه';
+      expect(line, '5 طلاب، طالبان يحتاجانها، ولا أحد منهم في غير موضعه');
+    });
+    test('never more needing the front than the class', () {
+      for (final triple in [[1, 1, 1], [5, 1, 1], [5, 2, 2], [5, 3, 1], [30, 11, 2]]) {
+        expect(triple[1], lessThanOrEqualTo(triple[0]));
+        expect(triple[2], lessThanOrEqualTo(triple[1]));
+      }
+    });
+  });
 }
