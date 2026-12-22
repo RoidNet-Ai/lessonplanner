@@ -5,6 +5,7 @@ import '../core/l10n.dart';
 import '../core/theme.dart';
 import '../data/spec.dart';
 import '../data/store.dart';
+import 'package:clock/clock.dart';
 
 AppSpec _specOf(BuildContext context) => AppScope.of(context).spec;
 
@@ -421,7 +422,7 @@ class TodayLine extends StatelessWidget {
     final c = controller;
     final arabic = c.arabic;
     final p = Palette.of(c.spec, Theme.of(context).brightness);
-    final now = DateTime.now();
+    final now = clock.now();
     final today = DateTime(now.year, now.month, now.day);
     final dateField = c.spec.record.dateField;
     final amountField = c.spec.record.amountField;

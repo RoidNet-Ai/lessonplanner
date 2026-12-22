@@ -13,6 +13,7 @@ import 'package:lessonplanner/data/store.dart';
 import 'package:lessonplanner/ui/settings_page.dart';
 import 'package:lessonplanner/ui/tools_page.dart';
 import 'package:lessonplanner/ui/record_editor.dart';
+import 'package:clock/clock.dart';
 
 Future<void> _loadFonts() async {
   final en = FontLoader('Noto Sans')
@@ -143,12 +144,21 @@ Future<void> _page(WidgetTester tester, AppController controller, Widget page) a
   await tester.pump(const Duration(milliseconds: 400));
 }
 
+/// The week grid draws the week around today, so a capture taken on the wall
+/// clock asserts the day it ran: the same code shot two days apart differs in
+/// nine to twelve per cent of its pixels with no commit to blame. lib/ reads the
+/// clock through clock.now(); this pins it to the day the set is meant to show.
+///
+/// Refresh this literal at each deliberate re-shoot, and prove the pin first:
+/// two runs with the same literal must be byte-identical.
+final DateTime kShotAt = DateTime(2026, 12, 19, 9);
+
 void main() {
   setUpAll(() async {
     await _loadFonts();
   });
 
-  testWidgets('the signature surface in Arabic', (tester) async {
+  testWidgets('the signature surface in Arabic', (tester) => withClock(Clock.fixed(kShotAt), () async {
     debugDisableShadows = false;
     final controller = await _boot(arabic: true);
     _size(tester);
@@ -159,5 +169,5 @@ void main() {
       matchesGoldenFile('goldens/signature_ar.png'),
     );
     debugDisableShadows = true;
-  });
+  }));
 }
