@@ -205,7 +205,7 @@ class SeatingPage extends StatelessWidget {
             lines: [
               arabic
                   ? '${countedNoun(true, 'rowsCount', rows)} × ${countedNoun(true, 'seatsCount', cols)} = ${countedNoun(true, 'seatsCount', rows * cols)}، ${countedNoun(true, 'seatsTaken', students.length)}'
-                  : '${countedNoun(false, 'rowsCount', rows)} × ${countedNoun(false, 'seatsCount', cols)} = ${countedNoun(false, 'seatsCount', rows * cols)}, ${countedNoun(false, 'seatsTaken', students.length)}',
+                  : '${countedNoun(false, 'rowsCount', rows)} × ${countedNoun(false, 'seatsCount', cols)} = ${countedNoun(false, 'desksCount', rows * cols)}, ${countedNoun(false, 'seatsTaken', students.length)}',
               arabic
                   ? 'السبورة في الأعلى، والصف الأول أقربها'
                   : 'The board is at the top; row 1 is nearest to it',
