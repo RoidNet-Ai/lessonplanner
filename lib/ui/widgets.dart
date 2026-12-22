@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../app.dart';
+import '../core/l10n.dart';
 import '../core/theme.dart';
 import '../data/spec.dart';
 import '../data/store.dart';
@@ -330,10 +331,8 @@ class ToolStrip extends StatelessWidget {
         // The figure and its unit are one phrase, so it reads "8 seated ·
         // 1 warning" rather than a number with a stray word after it.
         label = '';
-        final seatedText = arabic ? '${seated.length} في مقاعدهم' : '${seated.length} seated';
-        final warnText = arabic
-            ? (warnings == 1 ? 'تحذير واحد' : '$warnings تحذيرات')
-            : '$warnings ${warnings == 1 ? 'warning' : 'warnings'}';
+        final seatedText = countedNoun(arabic, 'seatedCount', seated.length);
+        final warnText = countedNoun(arabic, 'warningsCount', warnings);
         value = warnings == 0 ? seatedText : '$seatedText · $warnText';
       } else if (store.screen == 'rubric') {
         final criteria = rows.where((r) => '${r['criterion'] ?? ''}'.trim().isNotEmpty).toList();

@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../app.dart';
+import '../core/l10n.dart';
 import '../core/theme.dart';
 import '../data/spec.dart';
 
@@ -85,8 +86,8 @@ class RubricPage extends StatelessWidget {
                 const SizedBox(height: 2),
                 Text(
                   arabic
-                      ? '${rows.length} معايير · مجموع الأوزان ${_trim(weightSum)}٪'
-                      : '${rows.length} ${rows.length == 1 ? 'criterion' : 'criteria'} · weights add to ${_trim(weightSum)}%',
+                      ? '${countedNoun(true, 'criteriaCount', rows.length)} · مجموع الأوزان ${_trim(weightSum)}٪'
+                      : '${countedNoun(false, 'criteriaCount', rows.length)} · weights add to ${_trim(weightSum)}%',
                   style: TextStyle(fontSize: 11, color: p.ink.withValues(alpha: 0.6)),
                 ),
                 const SizedBox(height: 6),

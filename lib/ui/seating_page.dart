@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../app.dart';
+import '../core/l10n.dart';
 import '../core/theme.dart';
 import '../data/spec.dart';
 import '../report/export.dart';
@@ -203,8 +204,8 @@ class SeatingPage extends StatelessWidget {
             title: arabic ? 'الغرفة' : 'The room',
             lines: [
               arabic
-                  ? '$rows صفوف × $cols مقاعد = ${rows * cols} مقاعد، منها ${students.length} مشغولة'
-                  : '$rows rows × $cols seats = ${rows * cols} desks, ${students.length} of them taken',
+                  ? '${countedNoun(true, 'rowsCount', rows)} × ${countedNoun(true, 'seatsCount', cols)} = ${countedNoun(true, 'seatsCount', rows * cols)}، ${countedNoun(true, 'seatsTaken', students.length)}'
+                  : '${countedNoun(false, 'rowsCount', rows)} × ${countedNoun(false, 'seatsCount', cols)} = ${countedNoun(false, 'seatsCount', rows * cols)}, ${countedNoun(false, 'seatsTaken', students.length)}',
               arabic
                   ? 'السبورة في الأعلى، والصف الأول أقربها'
                   : 'The board is at the top; row 1 is nearest to it',
@@ -306,9 +307,7 @@ class _Figures extends StatelessWidget {
         figure('$seated', arabic ? 'في مقاعدهم' : 'seated'),
         figure(
           '$warnings',
-          arabic
-              ? (warnings == 1 ? 'تحذير واحد' : '$warnings تحذيرات')
-              : (warnings == 1 ? 'warning' : 'warnings'),
+          countedNoun(arabic, 'warningsCount', warnings),
           colour: warnings == 0 ? p.primary : p.accent,
         ),
         figure('$beyondFour', arabic ? 'بعد الصف الرابع' : 'beyond row 4'),
